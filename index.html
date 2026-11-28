@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124f75">
+  <meta name="description" content="Wedstrijdresultaten en competitie HSV ’t Koppeltje">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>HSV ’t Koppeltje</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark">HSV</div>
+      <div>
+        <strong>’t Koppeltje</strong>
+        <small>Eindhoven sinds 1948</small>
+      </div>
+    </div>
+    <div class="season">COMPETITIE <b>2026</b></div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">WEDSTRIJDEN · UITSLAGEN · KLASSEMENT</p>
+      <h1>Competitie 2026</h1>
+      <p>Alle uitslagen en de eindstand van HSV ’t Koppeltje op één plek.</p>
+    </section>
+    <nav id="tabs">
+      <button class="active" data-view="stand">Eindstand</button>
+      <button data-view="wedstrijden">Wedstrijden</button>
+      <button data-view="deelnemers">Deelnemers</button>
+      <button data-view="vissen">Grootste vis</button>
+    </nav>
+    <section id="content" aria-live="polite"></section>
+    <footer>HSV ’t Koppeltje · Eindhoven · Op basis van de competitie-sheet 2026</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
