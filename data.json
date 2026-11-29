@@ -1,1580 +1,177 @@
 {
-  "seizoen": 2026,
-  "matches": [
-    {
-      "tab": "1 `t Tipke 26-04-2026",
-      "titel": "`t Tipke 26-04-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Peter Deelen",
-          "loting": 15.0,
-          "gewicht": 31500.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Marco Lenting",
-          "loting": 5.0,
-          "gewicht": 18800.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Giel Jansen",
-          "loting": 7.0,
-          "gewicht": 9000.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 13.0,
-          "gewicht": 8800.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Frank Kastelijn",
-          "loting": 4.0,
-          "gewicht": 7300.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Rob van de Vorle",
-          "loting": 3.0,
-          "gewicht": 5400.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Bart Franke",
-          "loting": 10.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 8.0,
-          "naam": "Danny Bontebal",
-          "loting": 12.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 9.0,
-          "naam": "Dennis Yates",
-          "loting": 2.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 10.0,
-          "naam": "Frank Donders",
-          "loting": 8.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 11.0,
-          "naam": "Herman Franke",
-          "loting": 11.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 12.0,
-          "naam": "Jan van den Hurk",
-          "loting": 1.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 13.0,
-          "naam": "Rob Biesters",
-          "loting": 9.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 14.0,
-          "naam": "Tycho Deelen",
-          "loting": 16.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 15.0,
-          "naam": "Willen Jansen",
-          "loting": 14.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rick Wenselaar",
-          "loting": 6.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "2 Boemerang 03-05-2026",
-      "titel": "Boemerang 03-05-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Bart Franke",
-          "loting": 1.0,
-          "gewicht": 21300.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Marco Lenting",
-          "loting": 6.0,
-          "gewicht": 13060.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Tycho Deelen",
-          "loting": 4.0,
-          "gewicht": 2900.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Peter Deelen",
-          "loting": 9.0,
-          "gewicht": 2640.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Herman Franke",
-          "loting": 8.0,
-          "gewicht": 2120.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Willen Jansen",
-          "loting": 11.0,
-          "gewicht": 1260.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Frank Kastelijn",
-          "loting": 5.0,
-          "gewicht": 1180.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Giel Jansen",
-          "loting": 10.0,
-          "gewicht": 1180.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 9.0,
-          "naam": "Rob van de Vorle",
-          "loting": 3.0,
-          "gewicht": 820.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Danny Bontebal",
-          "loting": 7.0,
-          "gewicht": 800.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Dennis Yates",
-          "loting": 2.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 12.0,
-          "naam": "Frank Donders",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 13.0,
-          "naam": "Jan van den Hurk",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 14.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 15.0,
-          "naam": "Rick Wenselaar",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rob Biesters",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "3 Aarle-Rixtel 14-05-2026",
-      "titel": "Aarle-Rixtel 14-05-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Herman Franke",
-          "loting": 14.0,
-          "gewicht": 2830.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Rob van de Vorle",
-          "loting": 7.0,
-          "gewicht": 1360.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Bart Franke",
-          "loting": 13.0,
-          "gewicht": 1340.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Dennis Yates",
-          "loting": 12.0,
-          "gewicht": 1260.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Frank Kastelijn",
-          "loting": 4.0,
-          "gewicht": 1120.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Tycho Deelen",
-          "loting": 6.0,
-          "gewicht": 1120.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 7.0,
-          "naam": "Danny Bontebal",
-          "loting": 10.0,
-          "gewicht": 1000.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Marco Lenting",
-          "loting": 5.0,
-          "gewicht": 960.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Peter Deelen",
-          "loting": 8.0,
-          "gewicht": 680.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Jan van den Hurk",
-          "loting": 11.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 11.0,
-          "naam": "Rob Biesters",
-          "loting": 1.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 12.0,
-          "naam": "Frank Donders",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 13.0,
-          "naam": "Giel Jansen",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 14.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 2.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 15.0,
-          "naam": "Rick Wenselaar",
-          "loting": 9.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Willen Jansen",
-          "loting": 3.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "4 Heeze 04-06-2026",
-      "titel": "Heeze 04-06-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Peter Deelen",
-          "loting": 11.0,
-          "gewicht": 22540.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Marco Lenting",
-          "loting": 15.0,
-          "gewicht": 8980.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Rick Wenselaar",
-          "loting": 6.0,
-          "gewicht": 6700.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Danny Bontebal",
-          "loting": 5.0,
-          "gewicht": 5900.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Dennis Yates",
-          "loting": 10.0,
-          "gewicht": 3040.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Giel Jansen",
-          "loting": 12.0,
-          "gewicht": 1280.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Herman Franke",
-          "loting": 9.0,
-          "gewicht": 1100.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Willen Jansen",
-          "loting": 3.0,
-          "gewicht": 920.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Bart Franke",
-          "loting": 4.0,
-          "gewicht": 880.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Frank Kastelijn",
-          "loting": 14.0,
-          "gewicht": 720.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Frank Donders",
-          "loting": 1.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 12.0,
-          "naam": "Jan van den Hurk",
-          "loting": 13.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 13.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 2.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 14.0,
-          "naam": "Rob Biesters",
-          "loting": 8.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 15.0,
-          "naam": "Tycho Deelen",
-          "loting": 7.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rob van de Vorle",
-          "loting": 16.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "5 Henri Dunant 18-06-2026",
-      "titel": "Henri Dunant 18-06-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Marco Lenting",
-          "loting": 12.0,
-          "gewicht": 11700.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 13.0,
-          "gewicht": 6020.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Giel Jansen",
-          "loting": 15.0,
-          "gewicht": 4720.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Rob van de Vorle",
-          "loting": 4.0,
-          "gewicht": 3960.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Frank Kastelijn",
-          "loting": 6.0,
-          "gewicht": 3100.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Herman Franke",
-          "loting": 7.0,
-          "gewicht": 2920.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Willen Jansen",
-          "loting": 14.0,
-          "gewicht": 1400.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Rob Biesters",
-          "loting": 1.0,
-          "gewicht": 1320.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Jan van den Hurk",
-          "loting": 11.0,
-          "gewicht": 1100.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Bart Franke",
-          "loting": 2.0,
-          "gewicht": 1020.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Tycho Deelen",
-          "loting": 9.0,
-          "gewicht": 760.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 12.0,
-          "naam": "Dennis Yates",
-          "loting": 5.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 13.0,
-          "naam": "Frank Donders",
-          "loting": 8.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 14.0,
-          "naam": "Peter Deelen",
-          "loting": 10.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 15.0,
-          "naam": "Rick Wenselaar",
-          "loting": 3.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 16.0,
-          "naam": "Danny Bontebal",
-          "loting": 16.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "7 Heeze 02-07-2026",
-      "titel": "Heeze 02-07-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Marco Lenting",
-          "loting": 14.0,
-          "gewicht": 51200.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Peter Deelen",
-          "loting": 2.0,
-          "gewicht": 18100.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Tycho Deelen",
-          "loting": 1.0,
-          "gewicht": 16800.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Rob van de Vorle",
-          "loting": 3.0,
-          "gewicht": 8520.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Danny Bontebal",
-          "loting": 6.0,
-          "gewicht": 6060.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Giel Jansen",
-          "loting": 9.0,
-          "gewicht": 5620.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Jan van den Hurk",
-          "loting": 12.0,
-          "gewicht": 3600.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Herman Franke",
-          "loting": 13.0,
-          "gewicht": 1260.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Willen Jansen",
-          "loting": 5.0,
-          "gewicht": 1040.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Dennis Yates",
-          "loting": 8.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 11.0,
-          "naam": "Frank Donders",
-          "loting": 10.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 12.0,
-          "naam": "Rick Wenselaar",
-          "loting": 11.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 13.0,
-          "naam": "Bart Franke",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 14.0,
-          "naam": "Frank Kastelijn",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 15.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rob Biesters",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "8 Henri Dunat 16-07-2026",
-      "titel": "Henri Dunant 16-07-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Peter Deelen",
-          "loting": 2.0,
-          "gewicht": 19800.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Rick Wenselaar",
-          "loting": 6.0,
-          "gewicht": 7520.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Herman Franke",
-          "loting": 3.0,
-          "gewicht": 6540.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Rob van de Vorle",
-          "loting": 8.0,
-          "gewicht": 5300.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Giel Jansen",
-          "loting": 4.0,
-          "gewicht": 4540.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Bart Franke",
-          "loting": 14.0,
-          "gewicht": 4420.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Dennis Yates",
-          "loting": 1.0,
-          "gewicht": 3520.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Tycho Deelen",
-          "loting": 9.0,
-          "gewicht": 3400.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Marco Lenting",
-          "loting": 13.0,
-          "gewicht": 3260.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Frank Donders",
-          "loting": 15.0,
-          "gewicht": 2920.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Danny Bontebal",
-          "loting": 7.0,
-          "gewicht": 2910.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 12.0,
-          "naam": "Willen Jansen",
-          "loting": 10.0,
-          "gewicht": 1880.0,
-          "uitslag": 12
-        },
-        {
-          "nr": 13.0,
-          "naam": "Rob Biesters",
-          "loting": 12.0,
-          "gewicht": 1160.0,
-          "uitslag": 13
-        },
-        {
-          "nr": 14.0,
-          "naam": "Jan van den Hurk",
-          "loting": 11.0,
-          "gewicht": 960.0,
-          "uitslag": 14
-        },
-        {
-          "nr": 15.0,
-          "naam": "Frank Kastelijn",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "9 KlotPutten 02-08-2026",
-      "titel": "Klotputten 02-08-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Rob van de Vorle",
-          "loting": 7.0,
-          "gewicht": 20320.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Marco Lenting",
-          "loting": 6.0,
-          "gewicht": 11240.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Bart Franke",
-          "loting": 12.0,
-          "gewicht": 5700.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Jan van den Hurk",
-          "loting": 11.0,
-          "gewicht": 4580.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Danny Bontebal",
-          "loting": 13.0,
-          "gewicht": 3160.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Herman Franke",
-          "loting": 10.0,
-          "gewicht": 3100.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Tycho Deelen",
-          "loting": 1.0,
-          "gewicht": 3020.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Peter Deelen",
-          "loting": 9.0,
-          "gewicht": 2640.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Willen Jansen",
-          "loting": 4.0,
-          "gewicht": 2080.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Giel Jansen",
-          "loting": 2.0,
-          "gewicht": 1280.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Dennis Yates",
-          "loting": 8.0,
-          "gewicht": 940.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 12.0,
-          "naam": "Rick Wenselaar",
-          "loting": 3.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 13.0,
-          "naam": "Rob Biesters",
-          "loting": 5.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 14.0,
-          "naam": "Frank Donders",
-          "loting": 0.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 15.0,
-          "naam": "Frank Kastelijn",
-          "loting": 0.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 0.0,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    },
-    {
-      "tab": "6 Klotputten 06-08-2026",
-      "titel": "Klotputten 06-08-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 1.0,
-          "gewicht": 5280.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Frank Donders",
-          "loting": 5.0,
-          "gewicht": 4740.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Peter Deelen",
-          "loting": 13.0,
-          "gewicht": 4740.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 4.0,
-          "naam": "Rob van de Vorle",
-          "loting": 8.0,
-          "gewicht": 3860.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Bart Franke",
-          "loting": 10.0,
-          "gewicht": 3840.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Willen Jansen",
-          "loting": 9.0,
-          "gewicht": 3760.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Herman Franke",
-          "loting": 14.0,
-          "gewicht": 3560.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Rick Wenselaar",
-          "loting": 6.0,
-          "gewicht": 3460.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Marco Lenting",
-          "loting": 4.0,
-          "gewicht": 2740.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Giel Jansen",
-          "loting": 15.0,
-          "gewicht": 1900.0,
-          "uitslag": 10
-        },
-        {
-          "nr": 11.0,
-          "naam": "Frank Kastelijn",
-          "loting": 12.0,
-          "gewicht": 1860.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 12.0,
-          "naam": "Danny Bontebal",
-          "loting": 3.0,
-          "gewicht": 1220.0,
-          "uitslag": 12
-        },
-        {
-          "nr": 13.0,
-          "naam": "Tycho Deelen",
-          "loting": 2.0,
-          "gewicht": 960.0,
-          "uitslag": 13
-        },
-        {
-          "nr": 14.0,
-          "naam": "Dennis Yates",
-          "loting": 11.0,
-          "gewicht": 900.0,
-          "uitslag": 14
-        },
-        {
-          "nr": 15.0,
-          "naam": "Jan van den Hurk",
-          "loting": 16.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rob Biesters",
-          "loting": 7.0,
-          "gewicht": 0.0,
-          "uitslag": 17
-        }
-      ]
-    },
-    {
-      "tab": "10 Boemerang 20-08-2026",
-      "titel": "Boemerang 20-08-2026",
-      "resultaten": [
-        {
-          "nr": 1.0,
-          "naam": "Frank Donders",
-          "loting": 2.0,
-          "gewicht": 6200.0,
-          "uitslag": 1
-        },
-        {
-          "nr": 2.0,
-          "naam": "Herman Franke",
-          "loting": 8.0,
-          "gewicht": 3280.0,
-          "uitslag": 2
-        },
-        {
-          "nr": 3.0,
-          "naam": "Willen Jansen",
-          "loting": 11.0,
-          "gewicht": 2500.0,
-          "uitslag": 3
-        },
-        {
-          "nr": 4.0,
-          "naam": "Giel Jansen",
-          "loting": 13.0,
-          "gewicht": 2040.0,
-          "uitslag": 4
-        },
-        {
-          "nr": 5.0,
-          "naam": "Danny Bontebal",
-          "loting": 10.0,
-          "gewicht": 1960.0,
-          "uitslag": 5
-        },
-        {
-          "nr": 6.0,
-          "naam": "Peter Deelen",
-          "loting": 3.0,
-          "gewicht": 1400.0,
-          "uitslag": 6
-        },
-        {
-          "nr": 7.0,
-          "naam": "Dennis Yates",
-          "loting": 6.0,
-          "gewicht": 1370.0,
-          "uitslag": 7
-        },
-        {
-          "nr": 8.0,
-          "naam": "Bart Franke",
-          "loting": 1.0,
-          "gewicht": 1220.0,
-          "uitslag": 8
-        },
-        {
-          "nr": 9.0,
-          "naam": "Johan v d Moosdijk",
-          "loting": 9.0,
-          "gewicht": 1040.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 10.0,
-          "naam": "Rob van de Vorle",
-          "loting": 7.0,
-          "gewicht": 1040.0,
-          "uitslag": 9
-        },
-        {
-          "nr": 11.0,
-          "naam": "Jan van den Hurk",
-          "loting": 12.0,
-          "gewicht": 920.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 12.0,
-          "naam": "Tycho Deelen",
-          "loting": 4.0,
-          "gewicht": 920.0,
-          "uitslag": 11
-        },
-        {
-          "nr": 13.0,
-          "naam": "Marco Lenting",
-          "loting": 5.0,
-          "gewicht": 820.0,
-          "uitslag": 13
-        },
-        {
-          "nr": 14.0,
-          "naam": "Frank Kastelijn",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 15.0,
-          "naam": "Rick Wenselaar",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        },
-        {
-          "nr": 16.0,
-          "naam": "Rob Biesters",
-          "loting": null,
-          "gewicht": "NA",
-          "uitslag": 24
-        }
-      ]
-    }
-  ],
   "stand": [
     {
-      "plaats": 1.0,
-      "naam": "Peter Deelen",
-      "wedstrijden": [
-        1,
-        4,
-        9,
-        1,
-        17,
-        2,
-        1,
-        2,
-        8,
-        6
-      ],
-      "totaal": 51,
-      "prijzen": 65,
-      "totaalGewicht": 104040,
-      "af1": 17,
-      "af2": 9,
-      "punten": 25
-    },
-    {
-      "plaats": 2.0,
+      "plaats": "",
       "naam": "Marco Lenting",
-      "wedstrijden": [
-        2,
-        2,
-        8,
-        2,
-        1,
-        1,
-        9,
-        9,
-        2,
-        13
-      ],
-      "totaal": 49,
-      "prijzen": 70,
-      "totaalGewicht": 122760,
-      "af1": 13,
-      "af2": 9,
-      "punten": 27
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
     },
     {
-      "plaats": 3.0,
-      "naam": "Rob van de Vorle",
-      "wedstrijden": [
-        6,
-        9,
-        2,
-        24,
-        4,
-        4,
-        4,
-        4,
-        1,
-        9
-      ],
-      "totaal": 67,
-      "prijzen": 25,
-      "totaalGewicht": 50580,
-      "af1": 24,
-      "af2": 9,
-      "punten": 34
-    },
-    {
-      "plaats": 4.0,
-      "naam": "Herman Franke",
-      "wedstrijden": [
-        17,
-        5,
-        1,
-        7,
-        6,
-        8,
-        3,
-        7,
-        6,
-        2
-      ],
-      "totaal": 62,
-      "prijzen": 30,
-      "totaalGewicht": 26710,
-      "af1": 17,
-      "af2": 8,
-      "punten": 37
-    },
-    {
-      "plaats": 5.0,
-      "naam": "Giel Jansen",
-      "wedstrijden": [
-        3,
-        7,
-        24,
-        6,
-        3,
-        6,
-        5,
-        10,
-        10,
-        4
-      ],
-      "totaal": 78,
-      "prijzen": 10,
-      "totaalGewicht": 31560,
-      "af1": 24,
-      "af2": 10,
-      "punten": 44
-    },
-    {
-      "plaats": 6.0,
-      "naam": "Bart Franke",
-      "wedstrijden": [
-        17,
-        1,
-        3,
-        9,
-        10,
-        24,
-        6,
-        5,
-        3,
-        8
-      ],
-      "totaal": 86,
-      "prijzen": 25,
-      "totaalGewicht": 39720,
-      "af1": 24,
-      "af2": 17,
-      "punten": 45
-    },
-    {
-      "plaats": 7.0,
-      "naam": "Danny Bontebal",
-      "wedstrijden": [
-        17,
-        10,
-        7,
-        4,
-        24,
-        5,
-        11,
-        12,
-        5,
-        5
-      ],
-      "totaal": 100,
-      "prijzen": 0,
-      "totaalGewicht": 23010,
-      "af1": 24,
-      "af2": 17,
-      "punten": 59
-    },
-    {
-      "plaats": 8.0,
-      "naam": "Willen Jansen",
-      "wedstrijden": [
-        17,
-        6,
-        24,
-        8,
-        7,
-        9,
-        12,
-        6,
-        9,
-        3
-      ],
-      "totaal": 101,
-      "prijzen": 5,
-      "totaalGewicht": 14840,
-      "af1": 24,
-      "af2": 17,
-      "punten": 60
-    },
-    {
-      "plaats": 9.0,
-      "naam": "Tycho Deelen",
-      "wedstrijden": [
-        17,
-        3,
-        5,
-        17,
-        11,
-        3,
-        8,
-        13,
-        7,
-        11
-      ],
-      "totaal": 95,
-      "prijzen": 10,
-      "totaalGewicht": 29880,
-      "af1": 17,
-      "af2": 17,
-      "punten": 61
-    },
-    {
-      "plaats": 10.0,
-      "naam": "Dennis Yates",
-      "wedstrijden": [
-        17,
-        17,
-        4,
-        5,
-        17,
-        17,
-        7,
-        14,
-        11,
-        7
-      ],
-      "totaal": 116,
-      "prijzen": 0,
-      "totaalGewicht": 11030,
-      "af1": 17,
-      "af2": 17,
-      "punten": 82
-    },
-    {
-      "plaats": 11.0,
-      "naam": "Frank Kastelijn",
-      "wedstrijden": [
-        5,
-        7,
-        5,
-        10,
-        5,
-        24,
-        24,
-        11,
-        24,
-        24
-      ],
-      "totaal": 139,
-      "prijzen": 0,
-      "totaalGewicht": 15280,
-      "af1": 24,
-      "af2": 24,
-      "punten": 91
-    },
-    {
-      "plaats": 12.0,
-      "naam": "Jan van den Hurk",
-      "wedstrijden": [
-        17,
-        24,
-        17,
-        17,
-        9,
-        7,
-        14,
-        17,
-        4,
-        11
-      ],
-      "totaal": 137,
-      "prijzen": 0,
-      "totaalGewicht": 11160,
-      "af1": 24,
-      "af2": 17,
-      "punten": 96
-    },
-    {
-      "plaats": 13.0,
-      "naam": "Johan v d Moosdijk",
-      "wedstrijden": [
-        4,
-        24,
-        24,
-        17,
-        2,
-        24,
-        24,
-        1,
-        24,
-        9
-      ],
-      "totaal": 153,
-      "prijzen": 25,
-      "totaalGewicht": 21140,
-      "af1": 24,
-      "af2": 24,
-      "punten": 105
-    },
-    {
-      "plaats": 14.0,
-      "naam": "Frank Donders",
-      "wedstrijden": [
-        17,
-        24,
-        24,
-        17,
-        17,
-        17,
-        10,
-        2,
-        24,
-        1
-      ],
-      "totaal": 153,
-      "prijzen": 25,
-      "totaalGewicht": 13860,
-      "af1": 24,
-      "af2": 24,
-      "punten": 105
-    },
-    {
-      "plaats": 15.0,
-      "naam": "Rick Wenselaar",
-      "wedstrijden": [
-        24,
-        24,
-        24,
-        3,
-        17,
-        17,
-        2,
-        8,
-        17,
-        24
-      ],
-      "totaal": 160,
-      "prijzen": 15,
-      "totaalGewicht": 17680,
-      "af1": 24,
-      "af2": 24,
-      "punten": 112
-    },
-    {
-      "plaats": 16.0,
-      "naam": "Rob Biesters",
-      "wedstrijden": [
-        17,
-        24,
-        17,
-        17,
-        8,
-        24,
-        13,
-        17,
-        17,
-        24
-      ],
-      "totaal": 178,
-      "prijzen": 0,
-      "totaalGewicht": 2480,
-      "af1": 24,
-      "af2": 24,
-      "punten": 130
-    }
-  ],
-  "grootsteVis": [
-    {
-      "nr": 1.0,
+      "plaats": "",
       "naam": "Peter Deelen",
-      "datum": "02-07-2026",
-      "water": "Heeze",
-      "lengte": "97 cm"
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
     },
     {
-      "nr": 2.0,
-      "naam": "Frank Donders",
-      "datum": "06-09-2026",
-      "water": "`t Tipke",
-      "lengte": "90 cm"
+      "plaats": "",
+      "naam": "Rob van de Vorle",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
     },
     {
-      "nr": 3.0,
+      "plaats": "",
+      "naam": "Herman Franke",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Bart Franke",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Giel Jansen",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Tycho Deelen",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Danny Bontebal",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Willen Jansen",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Frank Kastelijn",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
       "naam": "Dennis Yates",
-      "datum": "26-04-2026",
-      "water": "`t Tipke",
-      "lengte": "86 cm"
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Jan van den Hurk",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Rick Wenselaar",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Johan v d Moosdijk",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Frank Donders",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": "",
+      "naam": "Rob Biesters",
+      "punten": 0,
+      "totaal": 0,
+      "totaalGewicht": 0
     }
   ],
+  "matches": [
+    {
+      "titel": "Wedstrijd 1",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 2",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 3",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 4",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 5",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 6",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 7",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 8",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 9",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 10",
+      "resultaten": []
+    }
+  ],
+  "grootsteVis": [],
   "deelnemers": [
-    "Bart Franke",
-    "Danny Bontebal",
-    "Dennis Yates",
-    "Frank Donders",
-    "Frank Kastelijn",
-    "Giel Jansen",
-    "Herman Franke",
-    "Jan van den Hurk",
-    "Johan v d Moosdijk",
     "Marco Lenting",
     "Peter Deelen",
-    "Rick Wenselaar",
-    "Rob Biesters",
     "Rob van de Vorle",
+    "Herman Franke",
+    "Bart Franke",
+    "Giel Jansen",
     "Tycho Deelen",
-    "Willen Jansen"
+    "Danny Bontebal",
+    "Willen Jansen",
+    "Frank Kastelijn",
+    "Dennis Yates",
+    "Jan van den Hurk",
+    "Rick Wenselaar",
+    "Johan v d Moosdijk",
+    "Frank Donders",
+    "Rob Biesters"
   ]
 }
