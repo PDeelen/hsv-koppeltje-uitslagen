@@ -1,5 +1,5 @@
 
-const CACHE = 'hsv-koppeltje-2026-v2';
+const CACHE = 'hsv-koppeltje-2027-v3';
 
 const FILES = [
   './',
@@ -8,6 +8,7 @@ const FILES = [
   './app.js',
   './data.json',
   './manifest.webmanifest',
+  './logo.png',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -16,6 +17,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE).then(cache => cache.addAll(FILES))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
@@ -26,7 +28,7 @@ self.addEventListener('activate', event => {
           .filter(key => key !== CACHE)
           .map(key => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
 });
 
