@@ -1,7 +1,24 @@
 
 const JAAR = 2027;
 
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=336202527&single=true&output=csv';
+const SHEET_BASE =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=';
+
+const CSV_URL = SHEET_BASE + '336202527&single=true&output=csv';
+
+// De 10 wedstrijdtabbladen
+const MATCH_CSV_URLS = [
+  SHEET_BASE + '336807191&single=true&output=csv',
+  SHEET_BASE + '1966453198&single=true&output=csv',
+  SHEET_BASE + '2022735774&single=true&output=csv',
+  SHEET_BASE + '108931008&single=true&output=csv',
+  SHEET_BASE + '669666354&single=true&output=csv',
+  SHEET_BASE + '728128729&single=true&output=csv',
+  SHEET_BASE + '1936660891&single=true&output=csv',
+  SHEET_BASE + '501087412&single=true&output=csv',
+  SHEET_BASE + '1907916483&single=true&output=csv',
+  SHEET_BASE + '697918582&single=true&output=csv'
+];
 
 let DATA;
 let view = 'stand';
@@ -18,8 +35,15 @@ fetch('data.json')
       await laadEindstand();
       console.log('Eindstand geladen vanuit Google Sheets.');
     } catch (error) {
-      console.error('Google Sheets niet bereikbaar:', error);
+      console.error('Eindstand niet geladen:', error);
       console.log('De bestaande eindstand uit data.json wordt gebruikt.');
+    }
+
+    try {
+      await laadWedstrijden();
+      console.log('Wedstrijden geladen vanuit Google Sheets.');
+    } catch (error) {
+      console.error('Wedstrijden niet geladen:', error);
     }
 
     render();
@@ -29,6 +53,10 @@ fetch('data.json')
       'De gegevens konden niet worden geladen.';
   });
 
+// ----------------------------------------
+// EINDSTAND LADEN
+// ----------------------------------------
+
 async function laadEindstand() {
   const response = await fetch(CSV_URL, { cache: 'no-store' });
 
@@ -36,23 +64,19 @@ async function laadEindstand() {
     throw new Error('Google Sheets kon niet worden geladen');
   }
 
-  const csv = await response.text();
-  const regels = parseCSV(csv);
+  const regels = parseCSV(await response.text());
 
   const headerIndex = regels.findIndex(r =>
-    r.some(c => c.trim().toLowerCase() === 'plaats') &&
-    r.some(c => c.trim().toLowerCase() === 'naam')
+    r.some(c => schoon(c) === 'plaats') &&
+    r.some(c => schoon(c) === 'naam')
   );
 
   if (headerIndex === -1) {
     throw new Error('Kolomkoppen niet gevonden');
   }
 
-  const headers = regels[headerIndex].map(h =>
-    h.trim().toLowerCase()
-  );
-
-  const kolom = naam => headers.indexOf(naam.toLowerCase());
+  const headers = regels[headerIndex].map(schoon);
+  const kolom = naam => headers.indexOf(naam);
 
   const plaatsCol = kolom('plaats');
   const naamCol = kolom('naam');
@@ -86,6 +110,101 @@ async function laadEindstand() {
   DATA.stand = nieuweStand;
 }
 
+// ----------------------------------------
+// WEDSTRIJDEN LADEN
+// ----------------------------------------
+
+async function laadWedstrijden() {
+  const wedstrijden = await Promise.all(
+    MATCH_CSV_URLS.map(async (url, index) => {
+      try {
+        return await laadWedstrijd(url, index);
+      } catch (error) {
+        console.error(
+          'Wedstrijd ' + (index + 1) + ' niet geladen:',
+          error
+        );
+
+        // Gebruik de bestaande gegevens als reserve
+        return DATA.matches[index] || {
+          titel: 'Wedstrijd ' + (index + 1),
+          resultaten: []
+        };
+      }
+    })
+  );
+
+  DATA.matches = wedstrijden;
+}
+
+async function laadWedstrijd(url, index) {
+  const response = await fetch(url, { cache: 'no-store' });
+
+  if (!response.ok) {
+    throw new Error('Google Sheets niet bereikbaar');
+  }
+
+  const regels = parseCSV(await response.text());
+
+  const headerIndex = regels.findIndex(r =>
+    r.some(c => schoon(c) === 'nr') &&
+    r.some(c => schoon(c) === 'naam')
+  );
+
+  if (headerIndex === -1) {
+    throw new Error('Kolomkoppen niet gevonden');
+  }
+
+  const headers = regels[headerIndex].map(schoon);
+  const kolom = naam => headers.indexOf(naam);
+
+  const nrCol = kolom('nr');
+  const naamCol = kolom('naam');
+  const gewichtCol = kolom('gewicht');
+  const uitslagCol = kolom('uitslag');
+
+  if ([nrCol, naamCol, gewichtCol, uitslagCol].some(i => i === -1)) {
+    throw new Error('Een of meer wedstrijdkolommen ontbreken');
+  }
+
+  const resultaten = regels.slice(headerIndex + 1)
+    .filter(r => r[naamCol]?.trim())
+    .map(r => ({
+      nr: r[nrCol],
+      naam: r[naamCol].trim(),
+      gewicht: gewicht(r[gewichtCol]),
+      uitslag: r[uitslagCol]?.trim() || '—'
+    }));
+
+  if (!resultaten.length) {
+    throw new Error('Geen deelnemers gevonden');
+  }
+
+  // De eerste regel bevat de titel van de wedstrijd
+  const titelRegel = regels.slice(0, headerIndex)
+    .find(r => r.some(c => c.trim() !== ''));
+
+  const titel = titelRegel
+    ? titelRegel.find(c => c.trim() !== '').trim()
+    : 'Wedstrijd ' + (index + 1);
+
+  return {
+    titel: titel.replace(/^['"]+/, ''),
+    resultaten
+  };
+}
+
+// ----------------------------------------
+// CSV VERWERKEN
+// ----------------------------------------
+
+function schoon(v) {
+  return String(v ?? '')
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .toLowerCase();
+}
+
 function parseCSV(csv) {
   const rows = [];
   let row = [];
@@ -106,7 +225,11 @@ function parseCSV(csv) {
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && csv[i + 1] === '\n') i++;
       row.push(value);
-      if (row.some(v => v.trim() !== '')) rows.push(row);
+
+      if (row.some(v => v.trim() !== '')) {
+        rows.push(row);
+      }
+
       row = [];
       value = '';
     } else {
@@ -115,7 +238,10 @@ function parseCSV(csv) {
   }
 
   row.push(value);
-  if (row.some(v => v.trim() !== '')) rows.push(row);
+
+  if (row.some(v => v.trim() !== '')) {
+    rows.push(row);
+  }
 
   return rows;
 }
@@ -130,15 +256,25 @@ function gewicht(v) {
   return n ? Number(n) : 0;
 }
 
+// ----------------------------------------
+// NAVIGATIE
+// ----------------------------------------
+
 document.querySelectorAll('nav button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
+
     document.querySelectorAll('nav button').forEach(x =>
       x.classList.toggle('active', x === b)
     );
+
     render();
   })
 );
+
+// ----------------------------------------
+// HULPFUNCTIES
+// ----------------------------------------
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -154,7 +290,9 @@ function grams(v) {
   if (v === null || v === undefined || v === '' || v === 'NA') {
     return '—';
   }
+
   let n = Number(v);
+
   return Number.isFinite(n)
     ? n.toLocaleString('nl-NL') + ' gram'
     : esc(v);
@@ -168,6 +306,10 @@ function table(headers, rows) {
     </table>
   </div>`;
 }
+
+// ----------------------------------------
+// SCHERMEN WEERGEVEN
+// ----------------------------------------
 
 function render() {
   let el = document.querySelector('#content');
@@ -233,6 +375,7 @@ function render() {
     document.querySelector('#q').addEventListener('input', e =>
       person(e.target.value)
     );
+
     person('');
 
   } else {
@@ -252,6 +395,10 @@ function render() {
     </div>`;
   }
 }
+
+// ----------------------------------------
+// PERSOONLIJKE UITSLAGEN
+// ----------------------------------------
 
 function person(q) {
   let box = document.querySelector('#person');
@@ -301,6 +448,10 @@ function person(q) {
       '</div>';
   }).join('');
 }
+
+// ----------------------------------------
+// SERVICE WORKER
+// ----------------------------------------
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
