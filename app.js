@@ -62,8 +62,16 @@ function render() {
       `<tr>
         <td class="rank">${x.plaats}</td>
         <td><b>${esc(x.naam)}</b></td>
-        <td class="num">${x.punten}</td>
-        <td class="num">${x.totaal}</td>
+        <td class="num">${x.punten ?? '—'}</td>
+        <td class="num" style="color:#16803c;font-weight:bold">
+          ${esc(x.prijzen ?? '—')}
+        </td>
+        <td class="num" style="color:#c62828;font-weight:bold">
+          ${esc(x.af1 ?? '—')}
+        </td>
+        <td class="num" style="color:#c62828;font-weight:bold">
+          ${esc(x.af2 ?? '—')}
+        </td>
         <td class="num">${grams(x.totaalGewicht)}</td>
       </tr>`
     ).join('');
@@ -71,7 +79,10 @@ function render() {
     el.innerHTML = `<div class="panel">
       <h2>Eindstand competitie ${JAAR}</h2>
       <p class="muted">Gerangschikt volgens het tabblad ‘Eindstand’ uit de aangeleverde sheet.</p>
-      ${table(['Plaats','Naam','Punten','Totaal','Totaalgewicht'], rows)}
+      ${table(
+        ['Plaats','Naam','Punten','Prijzen','AF1','AF2','Totaalgewicht'],
+        rows
+      )}
     </div>`;
 
   } else if (view === 'wedstrijden') {
