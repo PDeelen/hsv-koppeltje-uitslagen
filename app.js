@@ -389,7 +389,7 @@ function render() {
         <td><b>${esc(x.naam)}</b></td>
         <td>${esc(x.datum)}</td>
         <td>${esc(x.water)}</td>
-        <td class="num">${esc(x.lengte)}</td>
+        <td>${esc(x.lengte)}</td>
       </tr>`
     ).join('');
 
