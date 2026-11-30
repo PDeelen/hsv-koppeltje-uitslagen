@@ -1,24 +1,26 @@
 
 const JAAR = 2027;
 
-const SHEET_BASE =
-  'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=';
+const BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=';
 
-const CSV_URL = SHEET_BASE + '336202527&single=true&output=csv';
+const EINDSTAND_ID = '336202527';
+const GROOTSTE_VIS_ID = '1907916483';
 
-// De 10 wedstrijdtabbladen
-const MATCH_CSV_URLS = [
-  SHEET_BASE + '336807191&single=true&output=csv',
-  SHEET_BASE + '1966453198&single=true&output=csv',
-  SHEET_BASE + '2022735774&single=true&output=csv',
-  SHEET_BASE + '108931008&single=true&output=csv',
-  SHEET_BASE + '669666354&single=true&output=csv',
-  SHEET_BASE + '728128729&single=true&output=csv',
-  SHEET_BASE + '1936660891&single=true&output=csv',
-  SHEET_BASE + '501087412&single=true&output=csv',
-  SHEET_BASE + '1907916483&single=true&output=csv',
-  SHEET_BASE + '697918582&single=true&output=csv'
+const WEDSTRIJD_IDS = [
+  '2095814548',
+  '336807191',
+  '1966453198',
+  '2022735774',
+  '108931008',
+  '669666354',
+  '728128729',
+  '1936660891',
+  '1665807037',
+  '501087412'
 ];
+
+const csvUrl = id =>
+  `${BASIS_URL}${id}&single=true&output=csv`;
 
 let DATA;
 let view = 'stand';
@@ -31,178 +33,197 @@ fetch('data.json')
   .then(async d => {
     DATA = d;
 
-    try {
-      await laadEindstand();
-      console.log('Eindstand geladen vanuit Google Sheets.');
-    } catch (error) {
-      console.error('Eindstand niet geladen:', error);
-      console.log('De bestaande eindstand uit data.json wordt gebruikt.');
-    }
-
-    try {
-      await laadWedstrijden();
-      console.log('Wedstrijden geladen vanuit Google Sheets.');
-    } catch (error) {
-      console.error('Wedstrijden niet geladen:', error);
-    }
+    await Promise.all([
+      laadEindstand(),
+      laadWedstrijden(),
+      laadGrootsteVis()
+    ]);
 
     render();
   })
-  .catch(() => {
+  .catch(error => {
+    console.error('Gegevens konden niet worden geladen:', error);
     document.querySelector('#content').textContent =
       'De gegevens konden niet worden geladen.';
   });
 
-// ----------------------------------------
-// EINDSTAND LADEN
-// ----------------------------------------
+async function haalCSV(id) {
+  const response = await fetch(csvUrl(id), {
+    cache: 'no-store'
+  });
+
+  if (!response.ok) {
+    throw new Error(`Google Sheets tabblad ${id} kon niet worden geladen`);
+  }
+
+  return parseCSV(await response.text());
+}
 
 async function laadEindstand() {
-  const response = await fetch(CSV_URL, { cache: 'no-store' });
+  try {
+    const regels = await haalCSV(EINDSTAND_ID);
 
-  if (!response.ok) {
-    throw new Error('Google Sheets kon niet worden geladen');
+    const headerIndex = regels.findIndex(r =>
+      r.some(c => c.trim().toLowerCase() === 'plaats') &&
+      r.some(c => c.trim().toLowerCase() === 'naam')
+    );
+
+    if (headerIndex === -1) {
+      throw new Error('Kolomkoppen van de eindstand niet gevonden');
+    }
+
+    const headers = regels[headerIndex].map(h =>
+      h.trim().toLowerCase()
+    );
+
+    const plaatsCol = headers.indexOf('plaats');
+    const naamCol = headers.indexOf('naam');
+    const prijzenCol = headers.indexOf('prijzen');
+    const gewichtCol = headers.indexOf('totaal gew.');
+    const af1Col = headers.indexOf('af 1');
+    const af2Col = headers.indexOf('af 2');
+    const puntenCol = headers.indexOf('punten');
+
+    if ([plaatsCol, naamCol, prijzenCol, gewichtCol,
+         af1Col, af2Col, puntenCol].some(i => i === -1)) {
+      throw new Error('Een of meer kolommen van de eindstand ontbreken');
+    }
+
+    const nieuweStand = regels.slice(headerIndex + 1)
+      .filter(r => r[naamCol]?.trim())
+      .map(r => ({
+        plaats: r[plaatsCol],
+        naam: r[naamCol].trim(),
+        punten: getal(r[puntenCol]),
+        prijzen: r[prijzenCol]?.trim() || '—',
+        af1: getal(r[af1Col]),
+        af2: getal(r[af2Col]),
+        totaalGewicht: gewicht(r[gewichtCol])
+      }));
+
+    if (!nieuweStand.length) {
+      throw new Error('Geen deelnemers gevonden in de eindstand');
+    }
+
+    DATA.stand = nieuweStand;
+    console.log('Eindstand geladen.');
+
+  } catch (error) {
+    console.error('Eindstand niet geladen:', error);
+    console.log('De bestaande eindstand uit data.json wordt gebruikt.');
   }
-
-  const regels = parseCSV(await response.text());
-
-  const headerIndex = regels.findIndex(r =>
-    r.some(c => schoon(c) === 'plaats') &&
-    r.some(c => schoon(c) === 'naam')
-  );
-
-  if (headerIndex === -1) {
-    throw new Error('Kolomkoppen niet gevonden');
-  }
-
-  const headers = regels[headerIndex].map(schoon);
-  const kolom = naam => headers.indexOf(naam);
-
-  const plaatsCol = kolom('plaats');
-  const naamCol = kolom('naam');
-  const prijzenCol = kolom('prijzen');
-  const gewichtCol = kolom('totaal gew.');
-  const af1Col = kolom('af 1');
-  const af2Col = kolom('af 2');
-  const puntenCol = kolom('punten');
-
-  if ([plaatsCol, naamCol, prijzenCol, gewichtCol,
-       af1Col, af2Col, puntenCol].some(i => i === -1)) {
-    throw new Error('Een of meer benodigde kolommen ontbreken');
-  }
-
-  const nieuweStand = regels.slice(headerIndex + 1)
-    .filter(r => r[naamCol]?.trim())
-    .map(r => ({
-      plaats: r[plaatsCol],
-      naam: r[naamCol].trim(),
-      punten: getal(r[puntenCol]),
-      prijzen: r[prijzenCol]?.trim() || '—',
-      af1: getal(r[af1Col]),
-      af2: getal(r[af2Col]),
-      totaalGewicht: gewicht(r[gewichtCol])
-    }));
-
-  if (!nieuweStand.length) {
-    throw new Error('Geen deelnemers gevonden in Google Sheets');
-  }
-
-  DATA.stand = nieuweStand;
 }
-
-// ----------------------------------------
-// WEDSTRIJDEN LADEN
-// ----------------------------------------
 
 async function laadWedstrijden() {
-  const wedstrijden = await Promise.all(
-    MATCH_CSV_URLS.map(async (url, index) => {
-      try {
-        return await laadWedstrijd(url, index);
-      } catch (error) {
-        console.error(
-          'Wedstrijd ' + (index + 1) + ' niet geladen:',
-          error
-        );
-
-        // Gebruik de bestaande gegevens als reserve
-        return DATA.matches[index] || {
-          titel: 'Wedstrijd ' + (index + 1),
-          resultaten: []
-        };
-      }
-    })
+  const resultaten = await Promise.allSettled(
+    WEDSTRIJD_IDS.map((id, index) =>
+      laadWedstrijd(id, index)
+    )
   );
 
-  DATA.matches = wedstrijden;
+  resultaten.forEach((resultaat, index) => {
+    if (resultaat.status === 'rejected') {
+      console.error(
+        `Wedstrijd ${index + 1} kon niet worden geladen:`,
+        resultaat.reason
+      );
+    }
+  });
+
+  console.log('Wedstrijden verwerkt.');
 }
 
-async function laadWedstrijd(url, index) {
-  const response = await fetch(url, { cache: 'no-store' });
+async function laadWedstrijd(id, index) {
+  const regels = await haalCSV(id);
 
-  if (!response.ok) {
-    throw new Error('Google Sheets niet bereikbaar');
-  }
-
-  const regels = parseCSV(await response.text());
-
-  const headerIndex = regels.findIndex(r =>
-    r.some(c => schoon(c) === 'nr') &&
-    r.some(c => schoon(c) === 'naam')
-  );
+  const headerIndex = regels.findIndex(r => {
+    const h = r.map(c => c.trim().toLowerCase());
+    return h.includes('nr') &&
+      h.includes('naam') &&
+      h.includes('gewicht') &&
+      h.includes('uitslag');
+  });
 
   if (headerIndex === -1) {
     throw new Error('Kolomkoppen niet gevonden');
   }
 
-  const headers = regels[headerIndex].map(schoon);
-  const kolom = naam => headers.indexOf(naam);
+  const headers = regels[headerIndex].map(h =>
+    h.trim().toLowerCase()
+  );
 
-  const nrCol = kolom('nr');
-  const naamCol = kolom('naam');
-  const gewichtCol = kolom('gewicht');
-  const uitslagCol = kolom('uitslag');
+  const nrCol = headers.indexOf('nr');
+  const naamCol = headers.indexOf('naam');
+  const lotingCol = headers.indexOf('loting');
+  const gewichtCol = headers.indexOf('gewicht');
+  const uitslagCol = headers.indexOf('uitslag');
 
-  if ([nrCol, naamCol, gewichtCol, uitslagCol].some(i => i === -1)) {
-    throw new Error('Een of meer wedstrijdkolommen ontbreken');
-  }
+  const titel = regels
+    .slice(0, headerIndex)
+    .flat()
+    .find(v => v.trim())?.trim() || `Wedstrijd ${index + 1}`;
 
-  const resultaten = regels.slice(headerIndex + 1)
+  const wedstrijdResultaten = regels
+    .slice(headerIndex + 1)
     .filter(r => r[naamCol]?.trim())
     .map(r => ({
       nr: r[nrCol],
       naam: r[naamCol].trim(),
+      loting: r[lotingCol] || '',
       gewicht: gewicht(r[gewichtCol]),
       uitslag: r[uitslagCol]?.trim() || '—'
     }));
 
-  if (!resultaten.length) {
-    throw new Error('Geen deelnemers gevonden');
-  }
+  if (!DATA.matches) DATA.matches = [];
 
-  // De eerste regel bevat de titel van de wedstrijd
-  const titelRegel = regels.slice(0, headerIndex)
-    .find(r => r.some(c => c.trim() !== ''));
-
-  const titel = titelRegel
-    ? titelRegel.find(c => c.trim() !== '').trim()
-    : 'Wedstrijd ' + (index + 1);
-
-  return {
-    titel: titel.replace(/^['"]+/, ''),
-    resultaten
+  DATA.matches[index] = {
+    titel,
+    resultaten: wedstrijdResultaten
   };
 }
 
-// ----------------------------------------
-// CSV VERWERKEN
-// ----------------------------------------
+async function laadGrootsteVis() {
+  try {
+    const regels = await haalCSV(GROOTSTE_VIS_ID);
 
-function schoon(v) {
-  return String(v ?? '')
-    .replace(/^\uFEFF/, '')
-    .trim()
-    .toLowerCase();
+    const headerIndex = regels.findIndex(r => {
+      const h = r.map(c => c.trim().toLowerCase());
+      return h.includes('naam') &&
+        h.includes('datum') &&
+        h.includes('viswater') &&
+        h.includes('lengte');
+    });
+
+    if (headerIndex === -1) {
+      throw new Error('Kolomkoppen van Grootste vis niet gevonden');
+    }
+
+    const headers = regels[headerIndex].map(h =>
+      h.trim().toLowerCase()
+    );
+
+    const nrCol = headers.findIndex(h => h === 'nr' || h === 'nr.');
+    const naamCol = headers.indexOf('naam');
+    const datumCol = headers.indexOf('datum');
+    const waterCol = headers.indexOf('viswater');
+    const lengteCol = headers.indexOf('lengte');
+
+    DATA.grootsteVis = regels.slice(headerIndex + 1)
+      .filter(r => r[naamCol]?.trim())
+      .map(r => ({
+        nr: r[nrCol],
+        naam: r[naamCol].trim(),
+        datum: r[datumCol]?.trim() || '',
+        water: r[waterCol]?.trim() || '',
+        lengte: r[lengteCol]?.trim() || ''
+      }));
+
+    console.log('Grootste vis geladen.');
+
+  } catch (error) {
+    console.error('Grootste vis niet geladen:', error);
+    console.log('De bestaande gegevens uit data.json worden gebruikt.');
+  }
 }
 
 function parseCSV(csv) {
@@ -225,11 +246,7 @@ function parseCSV(csv) {
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && csv[i + 1] === '\n') i++;
       row.push(value);
-
-      if (row.some(v => v.trim() !== '')) {
-        rows.push(row);
-      }
-
+      if (row.some(v => v.trim() !== '')) rows.push(row);
       row = [];
       value = '';
     } else {
@@ -238,10 +255,7 @@ function parseCSV(csv) {
   }
 
   row.push(value);
-
-  if (row.some(v => v.trim() !== '')) {
-    rows.push(row);
-  }
+  if (row.some(v => v.trim() !== '')) rows.push(row);
 
   return rows;
 }
@@ -256,10 +270,6 @@ function gewicht(v) {
   return n ? Number(n) : 0;
 }
 
-// ----------------------------------------
-// NAVIGATIE
-// ----------------------------------------
-
 document.querySelectorAll('nav button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
@@ -271,10 +281,6 @@ document.querySelectorAll('nav button').forEach(b =>
     render();
   })
 );
-
-// ----------------------------------------
-// HULPFUNCTIES
-// ----------------------------------------
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -301,21 +307,19 @@ function grams(v) {
 function table(headers, rows) {
   return `<div class="table-wrap">
     <table>
-      <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <thead>
+        <tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>
+      </thead>
       <tbody>${rows}</tbody>
     </table>
   </div>`;
 }
 
-// ----------------------------------------
-// SCHERMEN WEERGEVEN
-// ----------------------------------------
-
 function render() {
-  let el = document.querySelector('#content');
+  const el = document.querySelector('#content');
 
   if (view === 'stand') {
-    let rows = DATA.stand.map(x =>
+    const rows = DATA.stand.map(x =>
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
         <td><b>${esc(x.naam)}</b></td>
@@ -343,7 +347,7 @@ function render() {
     </div>`;
 
   } else if (view === 'wedstrijden') {
-    el.innerHTML = DATA.matches.map(m =>
+    el.innerHTML = (DATA.matches || []).map(m =>
       `<details class="panel">
         <summary>
           <b>${esc(m.titel)}</b>
@@ -379,7 +383,7 @@ function render() {
     person('');
 
   } else {
-    let rows = DATA.grootsteVis.map(x =>
+    const rows = (DATA.grootsteVis || []).map(x =>
       `<tr>
         <td class="rank">${esc(x.nr)}</td>
         <td><b>${esc(x.naam)}</b></td>
@@ -396,15 +400,11 @@ function render() {
   }
 }
 
-// ----------------------------------------
-// PERSOONLIJKE UITSLAGEN
-// ----------------------------------------
-
 function person(q) {
-  let box = document.querySelector('#person');
+  const box = document.querySelector('#person');
   if (!box) return;
 
-  let names = DATA.deelnemers.filter(n =>
+  const names = DATA.deelnemers.filter(n =>
     n.toLowerCase().includes(q.toLowerCase())
   );
 
@@ -420,22 +420,22 @@ function person(q) {
   }
 
   box.innerHTML = names.map(n => {
-    let standing = DATA.stand.find(x => x.naam === n);
+    const standing = DATA.stand.find(x => x.naam === n);
 
-    let results = DATA.matches
+    const results = DATA.matches
       .map(m => ({
         titel: m.titel,
         r: m.resultaten.find(x => x.naam === n)
       }))
       .filter(x => x.r);
 
-    let summary = standing
+    const summary = standing
       ? '<p><b>Eindstand:</b> plaats ' + standing.plaats +
         ' · ' + standing.punten + ' punten · ' +
         grams(standing.totaalGewicht) + '</p>'
       : '';
 
-    let resultRows = results.map(x =>
+    const resultRows = results.map(x =>
       '<tr><td>' + esc(x.titel) +
       '</td><td class="num">' + grams(x.r.gewicht) +
       '</td><td class="num">' + esc(x.r.uitslag) +
@@ -448,10 +448,6 @@ function person(q) {
       '</div>';
   }).join('');
 }
-
-// ----------------------------------------
-// SERVICE WORKER
-// ----------------------------------------
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
