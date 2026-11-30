@@ -1,19 +1,134 @@
 
 const JAAR = 2027;
 
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=336202527&single=true&output=csv';
+
 let DATA;
 let view = 'stand';
 
 fetch('data.json')
-  .then(r => r.json())
-  .then(d => {
+  .then(r => {
+    if (!r.ok) throw new Error('data.json niet gevonden');
+    return r.json();
+  })
+  .then(async d => {
     DATA = d;
+
+    try {
+      await laadEindstand();
+      console.log('Eindstand geladen vanuit Google Sheets.');
+    } catch (error) {
+      console.error('Google Sheets niet bereikbaar:', error);
+      console.log('De bestaande eindstand uit data.json wordt gebruikt.');
+    }
+
     render();
   })
   .catch(() => {
     document.querySelector('#content').textContent =
       'De gegevens konden niet worden geladen.';
   });
+
+async function laadEindstand() {
+  const response = await fetch(CSV_URL, { cache: 'no-store' });
+
+  if (!response.ok) {
+    throw new Error('Google Sheets kon niet worden geladen');
+  }
+
+  const csv = await response.text();
+  const regels = parseCSV(csv);
+
+  const headerIndex = regels.findIndex(r =>
+    r.some(c => c.trim().toLowerCase() === 'plaats') &&
+    r.some(c => c.trim().toLowerCase() === 'naam')
+  );
+
+  if (headerIndex === -1) {
+    throw new Error('Kolomkoppen niet gevonden');
+  }
+
+  const headers = regels[headerIndex].map(h =>
+    h.trim().toLowerCase()
+  );
+
+  const kolom = naam => headers.indexOf(naam.toLowerCase());
+
+  const plaatsCol = kolom('plaats');
+  const naamCol = kolom('naam');
+  const prijzenCol = kolom('prijzen');
+  const gewichtCol = kolom('totaal gew.');
+  const af1Col = kolom('af 1');
+  const af2Col = kolom('af 2');
+  const puntenCol = kolom('punten');
+
+  if ([plaatsCol, naamCol, prijzenCol, gewichtCol,
+       af1Col, af2Col, puntenCol].some(i => i === -1)) {
+    throw new Error('Een of meer benodigde kolommen ontbreken');
+  }
+
+  const nieuweStand = regels.slice(headerIndex + 1)
+    .filter(r => r[naamCol]?.trim())
+    .map(r => ({
+      plaats: r[plaatsCol],
+      naam: r[naamCol].trim(),
+      punten: getal(r[puntenCol]),
+      prijzen: r[prijzenCol]?.trim() || '—',
+      af1: getal(r[af1Col]),
+      af2: getal(r[af2Col]),
+      totaalGewicht: gewicht(r[gewichtCol])
+    }));
+
+  if (!nieuweStand.length) {
+    throw new Error('Geen deelnemers gevonden in Google Sheets');
+  }
+
+  DATA.stand = nieuweStand;
+}
+
+function parseCSV(csv) {
+  const rows = [];
+  let row = [];
+  let value = '';
+  let quoted = false;
+
+  for (let i = 0; i < csv.length; i++) {
+    const c = csv[i];
+
+    if (c === '"' && quoted && csv[i + 1] === '"') {
+      value += '"';
+      i++;
+    } else if (c === '"') {
+      quoted = !quoted;
+    } else if (c === ',' && !quoted) {
+      row.push(value);
+      value = '';
+    } else if ((c === '\n' || c === '\r') && !quoted) {
+      if (c === '\r' && csv[i + 1] === '\n') i++;
+      row.push(value);
+      if (row.some(v => v.trim() !== '')) rows.push(row);
+      row = [];
+      value = '';
+    } else {
+      value += c;
+    }
+  }
+
+  row.push(value);
+  if (row.some(v => v.trim() !== '')) rows.push(row);
+
+  return rows;
+}
+
+function getal(v) {
+  const n = Number(String(v ?? '').trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function gewicht(v) {
+  const n = String(v ?? '').replace(/[^\d-]/g, '');
+  return n ? Number(n) : 0;
+}
 
 document.querySelectorAll('nav button').forEach(b =>
   b.addEventListener('click', () => {
@@ -60,9 +175,9 @@ function render() {
   if (view === 'stand') {
     let rows = DATA.stand.map(x =>
       `<tr>
-        <td class="rank">${x.plaats}</td>
+        <td class="rank">${esc(x.plaats)}</td>
         <td><b>${esc(x.naam)}</b></td>
-        <td class="num">${x.punten ?? '—'}</td>
+        <td class="num">${esc(x.punten)}</td>
         <td class="num" style="color:#16803c;font-weight:bold">
           ${esc(x.prijzen ?? '—')}
         </td>
@@ -78,7 +193,7 @@ function render() {
 
     el.innerHTML = `<div class="panel">
       <h2>Eindstand competitie ${JAAR}</h2>
-      <p class="muted">Gerangschikt volgens het tabblad ‘Eindstand’ uit de aangeleverde sheet.</p>
+      <p class="muted">Actuele stand uit Google Sheets.</p>
       ${table(
         ['Plaats','Naam','Punten','Prijzen','AF1','AF2','Totaalgewicht'],
         rows
