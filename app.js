@@ -5,7 +5,20 @@ const BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2d
 const TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbx7AGPcaSvd3Pc5vPwTyMOloZ_nCAm5nG3h9MomgcC4VNoDBGq_P2JhMgpAx2lR6idutg/exec';
 const EINDSTAND_ID = '336202527';
 const GROOTSTE_VIS_ID = '1907916483';
+// Zondagwedstrijden
+const ZONDAG_BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3SEPT_ejEiowZAeFyHYar7g_pbyDZ-gug-048ZwtdJ8xS3XT4_j3vrjvL52uq86SYEwb-cHKjNkF1/pub?gid=';
 
+const ZONDAG_TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbzwD3no3B97CDJDyM-U-k5Togk26-uJ4O4DqGA2ny40VkUNKbNaO-6i6A7vfSd8x2uasg/exec';
+
+const ZONDAG_WEDSTRIJDEN = [
+  '232265178',  // Leo Pennings
+  '175515133',  // Cor de Bruijn
+  '1211923427', // Driek van den Hurk
+  '242924955',  // Jan van den Hurk
+  '550303958',  // Koningsvissen
+  '1018933745', // Marathon
+  '2113081104'  // Koppelwedstrijd
+];
 const WEDSTRIJD_IDS = [
   '2095814548',
   '336807191',
