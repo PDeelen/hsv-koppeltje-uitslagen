@@ -566,6 +566,59 @@ function render() {
       </details>`
     ).join('');
 
+  } else if (view === 'zondag') {
+    el.innerHTML = (DATA.zondag || []).filter(Boolean).map(m => {
+      let rows;
+
+      if (m.koppels) {
+        rows = m.koppels.map(x =>
+          `<tr>
+            <td>${esc(x.plaats)}</td>
+            <td><b>${esc(x.naam1)} / ${esc(x.naam2)}</b></td>
+            <td>${grams(x.gewicht1)}</td>
+            <td>${grams(x.gewicht2)}</td>
+            <td><b>${grams(x.totaal)}</b></td>
+          </tr>`
+        ).join('');
+
+        return `<details class="panel">
+          <summary>
+            <b>${esc(m.titel)}</b>
+            <span class="muted"> · ${m.koppels.length} koppels</span>
+          </summary>
+          <div style="margin-top:12px">
+            ${table(
+              ['Plaats','Koppel','Gewicht visser 1','Gewicht visser 2','Totaal'],
+              rows
+            )}
+          </div>
+        </details>`;
+      }
+
+      rows = m.resultaten.map(x =>
+        `<tr>
+          <td>${esc(x.aantal)}</td>
+          <td><b>${esc(x.naam)}</b></td>
+          <td>${esc(x.nr)}</td>
+          <td class="num">${grams(x.gewicht)}</td>
+          <td>${esc(x.plaats)}</td>
+        </tr>`
+      ).join('');
+
+      return `<details class="panel">
+        <summary>
+          <b>${esc(m.titel)}</b>
+          <span class="muted"> · ${m.resultaten.length} deelnemers</span>
+        </summary>
+        <div style="margin-top:12px">
+          ${table(
+            ['Aantal','Naam','Nr.','Gewicht','Plaats'],
+            rows
+          )}
+        </div>
+      </details>`;
+    }).join('') || '<p class="empty">Geen zondaguitslagen beschikbaar.</p>';
+
   } else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
       <h2>Zoek een deelnemer</h2>
