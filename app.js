@@ -2,7 +2,7 @@
 const JAAR = 2027;
 
 const BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=';
-
+const TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbyLp2P8bnDEhpVJ3DbreLFhz_78sb39TIMC3OGOqmK0RYpBKpvdMJ_LV9xjGDq0Z24V/exec';
 const EINDSTAND_ID = '336202527';
 const GROOTSTE_VIS_ID = '1907916483';
 
@@ -33,13 +33,20 @@ fetch('data.json')
   .then(async d => {
     DATA = d;
 
-    await Promise.all([
-      laadEindstand(),
-      laadWedstrijden(),
-      laadGrootsteVis()
-    ]);
+await Promise.all([
+  laadEindstand(),
+  laadWedstrijden(),
+  laadGrootsteVis()
+]);
 
-    render();
+try {
+  await laadTabbladNamen();
+  console.log('Tabbladnamen geladen.');
+} catch (error) {
+  console.error(error);
+}
+
+render();
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
@@ -180,6 +187,39 @@ async function laadWedstrijd(id, index) {
     titel,
     resultaten: wedstrijdResultaten
   };
+}
+
+function laadTabbladNamen() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    window.hsvOntvangTabbladen = tabs => {
+      const namen = new Map(
+        tabs.map(tab => [String(tab.gid), tab.name])
+      );
+
+      DATA.matches.forEach((wedstrijd, index) => {
+        const naam = namen.get(WEDSTRIJD_IDS[index]);
+
+        if (naam) {
+          wedstrijd.titel = naam;
+        }
+      });
+
+      delete window.hsvOntvangTabbladen;
+      script.remove();
+      resolve();
+    };
+
+    script.onerror = () => {
+      delete window.hsvOntvangTabbladen;
+      script.remove();
+      reject(new Error('Tabbladnamen konden niet worden opgehaald'));
+    };
+
+    script.src = TABBLADEN_URL + '?callback=hsvOntvangTabbladen';
+    document.head.appendChild(script);
+  });
 }
 
 async function laadGrootsteVis() {
