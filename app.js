@@ -324,10 +324,10 @@ function render() {
         <td class="rank">${esc(x.plaats)}</td>
         <td><b>${esc(x.naam)}</b></td>
         <td class="num">${esc(x.punten)}</td>
-        <td class="num" style="color:#16803c;font-weight:bold">
+        <td style="text-align:center;color:#16803c;font-weight:bold">
           ${esc(x.prijzen ?? '—')}
         </td>
-        <td class="num" style="color:#c62828;font-weight:bold">
+        <td style="text-align:center;color:#c62828;font-weight:bold">
           ${esc(x.af1 ?? '—')}
         </td>
         <td class="num" style="color:#c62828;font-weight:bold">
