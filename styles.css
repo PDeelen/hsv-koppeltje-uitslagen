@@ -261,3 +261,10 @@ footer {
     padding-bottom: 30px;
   }
 }
+
+/* Alle tabellen overal centreren */
+.table-container th,
+.table-container td,
+.table-container td.num {
+    text-align: center;
+}
