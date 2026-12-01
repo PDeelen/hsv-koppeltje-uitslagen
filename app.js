@@ -2,7 +2,7 @@
 const JAAR = 2027;
 
 const BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2dyCCt-i4vZF_INW7xmOToV0HYWTakECOoZwUgCjk8Q3nj3Ey5EposGU7fRONOa2BxHo/pub?gid=';
-const TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbyLp2P8bnDEhpVJ3DbreLFhz_78sb39TIMC3OGOqmK0RYpBKpvdMJ_LV9xjGDq0Z24V/exec';
+const TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbx7AGPcaSvd3Pc5vPwTyMOloZ_nCAm5nG3h9MomgcC4VNoDBGq_P2JhMgpAx2lR6idutg/exec';
 const EINDSTAND_ID = '336202527';
 const GROOTSTE_VIS_ID = '1907916483';
 
