@@ -167,7 +167,7 @@ tr:nth-child(even) td {
 }
 
 .num {
-  text-align: right;
+  text-align: center !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -266,5 +266,5 @@ footer {
 .table-container th,
 .table-container td,
 .table-container td.num {
-    text-align: center;
+  text-align: center !important;
 }
