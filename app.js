@@ -49,7 +49,8 @@ fetch('data.json')
 await Promise.all([
   laadEindstand(),
   laadWedstrijden(),
-  laadGrootsteVis()
+  laadGrootsteVis(),
+  laadZondagWedstrijden()
 ]);
 
 try {
@@ -151,6 +152,133 @@ async function laadWedstrijden() {
   });
 
   console.log('Wedstrijden verwerkt.');
+}
+
+const ZONDAG_TITELS = [
+  'Leo Pennings',
+  'Cor de Bruijn',
+  'Driek van den Hurk',
+  'Jan van den Hurk',
+  'Koningsvissen',
+  'Marathon',
+  'Koppelwedstrijd'
+];
+
+async function laadZondagWedstrijden() {
+  DATA.zondag = [];
+
+  const resultaten = await Promise.allSettled(
+    ZONDAG_WEDSTRIJDEN.map((id, index) =>
+      laadZondagWedstrijd(id, index)
+    )
+  );
+
+  resultaten.forEach((resultaat, index) => {
+    if (resultaat.status === 'rejected') {
+      console.error(
+        `Zondagwedstrijd ${ZONDAG_TITELS[index]} niet geladen:`,
+        resultaat.reason
+      );
+    } else {
+      DATA.zondag[index] = resultaat.value;
+    }
+  });
+
+  console.log('Zondagwedstrijden verwerkt.');
+}
+
+async function laadZondagWedstrijd(id, index) {
+  const url = `${ZONDAG_BASIS_URL}${id}&single=true&output=csv`;
+
+  const response = await fetch(url, { cache: 'no-store' });
+
+  if (!response.ok) {
+    throw new Error(`Tabblad ${id} kon niet worden geladen`);
+  }
+
+  const regels = parseCSV(await response.text());
+
+  const headerIndex = regels.findIndex(r => {
+    const h = r.map(c => c.trim().toLowerCase());
+    return h.includes('naam') &&
+      h.includes('gewicht') &&
+      h.includes('plaats');
+  });
+
+  if (headerIndex === -1) {
+    throw new Error('Kolomkoppen niet gevonden');
+  }
+
+  const headers = regels[headerIndex].map(h =>
+    h.trim().toLowerCase()
+  );
+
+  const aantalCol = headers.findIndex(h =>
+    h === 'a' || h === 'aantal'
+  );
+  const naamCol = headers.indexOf('naam');
+  const nrCol = headers.findIndex(h =>
+    h === 'nr' || h === 'nr.'
+  );
+  const gewichtCol = headers.indexOf('gewicht');
+  const totaalCol = headers.indexOf('totaal');
+  const plaatsCol = headers.indexOf('plaats');
+
+  const gegevens = regels.slice(headerIndex + 1);
+
+  if (index === 6) {
+    const koppels = [];
+
+    for (let i = 0; i < gegevens.length; i++) {
+      const r = gegevens[i];
+
+      if (!r[aantalCol]?.trim() || !r[naamCol]?.trim()) {
+        continue;
+      }
+
+      const tweede = gegevens[i + 1];
+      const heeftTweedeVisser =
+        tweede &&
+        !tweede[aantalCol]?.trim() &&
+        tweede[naamCol]?.trim();
+
+      koppels.push({
+        aantal: r[aantalCol],
+        naam1: r[naamCol].trim(),
+        naam2: heeftTweedeVisser ? tweede[naamCol].trim() : '',
+        nr1: r[nrCol] || '',
+        nr2: heeftTweedeVisser ? tweede[nrCol] || '' : '',
+        gewicht1: gewicht(r[gewichtCol]),
+        gewicht2: heeftTweedeVisser
+          ? gewicht(tweede[gewichtCol])
+          : 0,
+        totaal: gewicht(r[totaalCol]),
+        plaats: r[plaatsCol] || ''
+      });
+
+      if (heeftTweedeVisser) i++;
+    }
+
+    return {
+      titel: ZONDAG_TITELS[index],
+      koppels
+    };
+  }
+
+  const resultaten = gegevens
+    .filter(r => r[naamCol]?.trim())
+    .map(r => ({
+      aantal: r[aantalCol] || '',
+      naam: r[naamCol].trim(),
+      nr: r[nrCol] || '',
+      gewicht: gewicht(r[gewichtCol]),
+      plaats: r[plaatsCol] || ''
+    }));
+
+  return {
+    titel: ZONDAG_TITELS[index],
+    resultaten
+  };
 }
 
 async function laadWedstrijd(id, index) {
