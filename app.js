@@ -305,12 +305,28 @@ function grams(v) {
 }
 
 function table(headers, rows) {
+  const centeredRows = rows.replace(/<td\b([^>]*)>/gi, (match, attrs) => {
+    const styleMatch = attrs.match(/\sstyle=(["'])(.*?)\1/i);
+
+    if (styleMatch) {
+      const updatedAttrs = attrs.replace(
+        styleMatch[0],
+        ` style="${styleMatch[2]}; text-align: center !important;"`
+      );
+      return `<td${updatedAttrs}>`;
+    }
+
+    return `<td${attrs} style="text-align: center !important;">`;
+  });
+
   return `<div class="table-wrap">
     <table>
       <thead>
-        <tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>
+        <tr>${headers.map(h =>
+          `<th style="text-align:center !important;">${h}</th>`
+        ).join('')}</tr>
       </thead>
-      <tbody>${rows}</tbody>
+      <tbody>${centeredRows}</tbody>
     </table>
   </div>`;
 }
