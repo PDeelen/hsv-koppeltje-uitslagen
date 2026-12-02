@@ -5,6 +5,20 @@ const BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTh_ocOjdji2d
 const TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbx7AGPcaSvd3Pc5vPwTyMOloZ_nCAm5nG3h9MomgcC4VNoDBGq_P2JhMgpAx2lR6idutg/exec';
 const EINDSTAND_ID = '336202527';
 const GROOTSTE_VIS_ID = '1907916483';
+// Na-competitie
+const NA_BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQdUVlSqBlW7sTMUJa5Z78pPG9o-DnwJS-7zBXpiU7pOJSbWIfHES7bbs-iL_GSt560M-jXc1rZvcOe/pub?gid=';
+
+const NA_TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbwEhmEJVThg25pr2lPCD0v8Vx4foRR-6dWrweFcbH5hRNzeWKadCQOB3rLxAs5XlEYCfA/exec';
+
+const NA_EINDSTAND_ID = '336202527';
+
+const NA_WEDSTRIJD_IDS = [
+  '2095814548',
+  '336807191',
+  '1665807037',
+  '1966453198',
+  '2022735774'
+];
 // Zondagwedstrijden
 const ZONDAG_BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3SEPT_ejEiowZAeFyHYar7g_pbyDZ-gug-048ZwtdJ8xS3XT4_j3vrjvL52uq86SYEwb-cHKjNkF1/pub?gid=';
 
