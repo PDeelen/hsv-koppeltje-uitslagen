@@ -865,28 +865,26 @@ function render() {
   } else if (view === 'nacompetitie') {
     const wedstrijden = (DATA.naMatches || []).filter(Boolean);
 
-    const standRows = (DATA.naStand || []).map(x =>
-      `<tr>
-        <td class="rank">${esc(x.plaats)}</td>
-        <td><b>${esc(x.naam)}</b></td>
-        ${x.rondes.map(r => `<td>${esc(r)}</td>`).join('')}
-        <td>${esc(x.totaal)}</td>
-        <td style="text-align:center;color:#16803c;font-weight:bold">
-          ${esc(x.prijzen)}
-        </td>
-        <td class="num">${grams(x.gewicht)}</td>
-        <td style="text-align:center;color:#c62828;font-weight:bold">
-          ${esc(x.af1)}
-        </td>
-        <td>${esc(x.punten)}</td>
-      </tr>`
-    ).join('');
+const standRows = (DATA.naStand || []).map(x =>
+  `<tr>
+    <td class="rank">${esc(x.plaats)}</td>
+    <td><b>${esc(x.naam)}</b></td>
+    <td class="num">${esc(x.punten)}</td>
+    <td style="text-align:center;color:#16803c;font-weight:bold">
+      ${esc(x.prijzen)}
+    </td>
+    <td style="text-align:center;color:#c62828;font-weight:bold">
+      ${esc(x.af1)}
+    </td>
+    <td class="num">${grams(x.gewicht)}</td>
+  </tr>`
+).join('');
 
     el.innerHTML = `
       <div class="panel">
         <h2>Eindstand Na-competitie ${JAAR}</h2>
         ${table(
-          ['Plaats','Naam','1','2','3','4','5','Totaal','Prijzen','Totaalgewicht','AF1','Punten'],
+          ['Plaats','Naam','Punten','Prijzen','AF1','Totaalgewicht'],
           standRows
         )}
       </div>
