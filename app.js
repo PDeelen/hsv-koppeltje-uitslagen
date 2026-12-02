@@ -749,22 +749,26 @@ function render() {
 
     el.innerHTML = `<div class="panel">
       <h2>Na-competitie</h2>
-      ${wedstrijden.map(wedstrijd => `
-        <details>
-          <summary>${wedstrijd.titel}</summary>
+      ${wedstrijden.map(wedstrijd => {
+        const rows = wedstrijd.resultaten.map(r =>
+          `<tr>
+            <td>${esc(r.nr)}</td>
+            <td><b>${esc(r.naam)}</b></td>
+            <td class="num">${grams(r.gewicht)}</td>
+            <td>${esc(r.uitslag)}</td>
+          </tr>`
+        ).join('');
+
+        return `<details class="panel">
+          <summary><b>${esc(wedstrijd.titel)}</b></summary>
           <div style="margin-top:12px">
             ${table(
               ['Nr.','Naam','Gewicht','Uitslag'],
-              wedstrijd.resultaten.map(r => [
-                r.nr,
-                r.naam,
-                r.gewicht,
-                r.uitslag
-              ])
+              rows
             )}
           </div>
-        </details>
-      `).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
+        </details>`;
+      }).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
     </div>`;
   } else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
