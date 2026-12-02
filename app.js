@@ -65,7 +65,8 @@ await Promise.all([
   laadWedstrijden(),
   laadGrootsteVis(),
   laadZondagWedstrijden(),
-  laadNaCompetitie()
+  laadNaCompetitie(),
+  laadNaEindstand()
 ]);
 
 try {
@@ -167,6 +168,123 @@ async function laadWedstrijden() {
   });
 
   console.log('Wedstrijden verwerkt.');
+}
+// Eindstand Na-competitie
+async function laadNaEindstand() {
+  try {
+    const url = `${NA_BASIS_URL}${NA_EINDSTAND_ID}&single=true&output=csv`;
+    const response = await fetch(url, { cache: 'no-store' });
+
+    if (!response.ok) {
+      throw new Error('Na-eindstand kon niet worden geladen');
+    }
+
+    const regels = parseCSV(await response.text());
+
+    const headerIndex = regels.findIndex(r => {
+      const h = r.map(c => c.trim().toLowerCase());
+      return h.includes('plaats') &&
+        h.includes('naam') &&
+        h.includes('punten') &&
+        h.includes('totaal gew.');
+    });
+
+    if (headerIndex === -1) {
+      throw new Error('Kolomkoppen Na-eindstand niet gevonden');
+    }
+
+    const headers = regels[headerIndex].map(h =>
+      h.trim().toLowerCase()
+    );
+
+    const kolom = naam => headers.indexOf(naam);
+
+    const plaatsCol = kolom('plaats');
+    const naamCol = kolom('naam');
+    const totaalCol = kolom('totaal');
+    const prijzenCol = kolom('prijzen');
+    const gewichtCol = kolom('totaal gew.');
+    const af1Col = kolom('af 1');
+    const puntenCol = kolom('punten');
+
+    DATA.naStand = regels.slice(headerIndex + 1)
+      .filter(r => r[naamCol]?.trim())
+      .map(r => ({
+        plaats: r[plaatsCol],
+        naam: r[naamCol].trim(),
+        rondes: ['1','2','3','4','5'].map(n =>
+          r[kolom(n)] || '—'
+        ),
+        totaal: r[totaalCol] || '—',
+        prijzen: r[prijzenCol] || '—',
+        gewicht: gewicht(r[gewichtCol]),
+        af1: r[af1Col] || '—',
+        punten: r[puntenCol] || '—'
+      }));
+
+    console.log('Na-eindstand geladen.');
+
+  } catch (error) {
+    console.error('Na-eindstand niet geladen:', error);
+  }
+}// Eindstand Na-competitie
+async function laadNaEindstand() {
+  try {
+    const url = `${NA_BASIS_URL}${NA_EINDSTAND_ID}&single=true&output=csv`;
+    const response = await fetch(url, { cache: 'no-store' });
+
+    if (!response.ok) {
+      throw new Error('Na-eindstand kon niet worden geladen');
+    }
+
+    const regels = parseCSV(await response.text());
+
+    const headerIndex = regels.findIndex(r => {
+      const h = r.map(c => c.trim().toLowerCase());
+      return h.includes('plaats') &&
+        h.includes('naam') &&
+        h.includes('punten') &&
+        h.includes('totaal gew.');
+    });
+
+    if (headerIndex === -1) {
+      throw new Error('Kolomkoppen Na-eindstand niet gevonden');
+    }
+
+    const headers = regels[headerIndex].map(h =>
+      h.trim().toLowerCase()
+    );
+
+    const kolom = naam => headers.indexOf(naam);
+
+    const plaatsCol = kolom('plaats');
+    const naamCol = kolom('naam');
+    const totaalCol = kolom('totaal');
+    const prijzenCol = kolom('prijzen');
+    const gewichtCol = kolom('totaal gew.');
+    const af1Col = kolom('af 1');
+    const puntenCol = kolom('punten');
+
+    DATA.naStand = regels.slice(headerIndex + 1)
+      .filter(r => r[naamCol]?.trim())
+      .map(r => ({
+        plaats: r[plaatsCol],
+        naam: r[naamCol].trim(),
+        rondes: ['1','2','3','4','5'].map(n =>
+          r[kolom(n)] || '—'
+        ),
+        totaal: r[totaalCol] || '—',
+        prijzen: r[prijzenCol] || '—',
+        gewicht: gewicht(r[gewichtCol]),
+        af1: r[af1Col] || '—',
+        punten: r[puntenCol] || '—'
+      }));
+
+    console.log('Na-eindstand geladen.');
+
+  } catch (error) {
+    console.error('Na-eindstand niet geladen:', error);
+  }
 }
 // Na-competitie
 async function laadNaCompetitie() {
@@ -747,8 +865,28 @@ function render() {
   } else if (view === 'nacompetitie') {
     const wedstrijden = (DATA.naMatches || []).filter(Boolean);
 
-    el.innerHTML = `<div class="panel">
-      <h2>Na-competitie</h2>
+    const standRows = (DATA.naStand || []).map(x =>
+      `<tr>
+        <td class="rank">${esc(x.plaats)}</td>
+        <td><b>${esc(x.naam)}</b></td>
+        ${x.rondes.map(r => `<td>${esc(r)}</td>`).join('')}
+        <td>${esc(x.totaal)}</td>
+        <td>${esc(x.prijzen)}</td>
+        <td class="num">${grams(x.gewicht)}</td>
+        <td>${esc(x.af1)}</td>
+        <td>${esc(x.punten)}</td>
+      </tr>`
+    ).join('');
+
+    el.innerHTML = `
+      <div class="panel">
+        <h2>Eindstand Na-competitie ${JAAR}</h2>
+        ${table(
+          ['Plaats','Naam','1','2','3','4','5','Totaal','Prijzen','Totaalgewicht','AF1','Punten'],
+          standRows
+        )}
+      </div>
+
       ${wedstrijden.map(wedstrijd => {
         const rows = wedstrijd.resultaten.map(r =>
           `<tr>
@@ -762,14 +900,11 @@ function render() {
         return `<details class="panel">
           <summary><b>${esc(wedstrijd.titel)}</b></summary>
           <div style="margin-top:12px">
-            ${table(
-              ['Nr.','Naam','Gewicht','Uitslag'],
-              rows
-            )}
+            ${table(['Nr.','Naam','Gewicht','Uitslag'], rows)}
           </div>
         </details>`;
       }).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
-    </div>`;
+    `;
   } else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
       <h2>Zoek een deelnemer</h2>
