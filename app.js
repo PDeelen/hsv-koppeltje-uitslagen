@@ -871,9 +871,13 @@ function render() {
         <td><b>${esc(x.naam)}</b></td>
         ${x.rondes.map(r => `<td>${esc(r)}</td>`).join('')}
         <td>${esc(x.totaal)}</td>
-        <td>${esc(x.prijzen)}</td>
+        <td style="text-align:center;color:#16803c;font-weight:bold">
+          ${esc(x.prijzen)}
+        </td>
         <td class="num">${grams(x.gewicht)}</td>
-        <td>${esc(x.af1)}</td>
+        <td style="text-align:center;color:#c62828;font-weight:bold">
+          ${esc(x.af1)}
+        </td>
         <td>${esc(x.punten)}</td>
       </tr>`
     ).join('');
