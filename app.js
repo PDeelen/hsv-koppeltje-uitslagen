@@ -64,7 +64,8 @@ await Promise.all([
   laadEindstand(),
   laadWedstrijden(),
   laadGrootsteVis(),
-  laadZondagWedstrijden()
+  laadZondagWedstrijden(),
+  laadNaCompetitie()
 ]);
 
 try {
