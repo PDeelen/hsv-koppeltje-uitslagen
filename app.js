@@ -168,7 +168,118 @@ async function laadWedstrijden() {
 
   console.log('Wedstrijden verwerkt.');
 }
+// Na-competitie
+async function laadNaCompetitie() {
+  DATA.naMatches = [];
 
+  const resultaten = await Promise.allSettled(
+    NA_WEDSTRIJD_IDS.map((id, index) =>
+      laadNaWedstrijd(id, index)
+    )
+  );
+
+  resultaten.forEach((resultaat, index) => {
+    if (resultaat.status === 'rejected') {
+      console.error(
+        `Na-competitiewedstrijd ${index + 1} niet geladen:`,
+        resultaat.reason
+      );
+    } else {
+      DATA.naMatches[index] = resultaat.value;
+    }
+  });
+
+  try {
+    await laadNaTabbladNamen();
+    console.log('Na-competitie tabbladnamen geladen.');
+  } catch (error) {
+    console.error('Na-competitie tabbladnamen niet geladen:', error);
+  }
+}
+
+async function laadNaWedstrijd(id, index) {
+  const url = `${NA_BASIS_URL}${id}&single=true&output=csv`;
+  const response = await fetch(url, { cache: 'no-store' });
+
+  if (!response.ok) {
+    throw new Error(`Na-competitietabblad ${id} kon niet worden geladen`);
+  }
+
+  const regels = parseCSV(await response.text());
+
+  const headerIndex = regels.findIndex(r => {
+    const h = r.map(c => c.trim().toLowerCase());
+    return h.includes('nr') &&
+      h.includes('naam') &&
+      h.includes('gewicht') &&
+      h.includes('uitslag');
+  });
+
+  if (headerIndex === -1) {
+    throw new Error('Kolomkoppen van de wedstrijd niet gevonden');
+  }
+
+  const headers = regels[headerIndex].map(h =>
+    h.trim().toLowerCase()
+  );
+
+  const nrCol = headers.findIndex(h => h === 'nr' || h === 'nr.');
+  const naamCol = headers.indexOf('naam');
+  const gewichtCol = headers.indexOf('gewicht');
+  const uitslagCol = headers.indexOf('uitslag');
+
+  const titel = regels
+    .slice(0, headerIndex)
+    .flat()
+    .find(v => v.trim())?.trim() || `Na-competitie ${index + 1}`;
+
+  const wedstrijdResultaten = regels
+    .slice(headerIndex + 1)
+    .filter(r => r[naamCol]?.trim())
+    .map(r => ({
+      nr: r[nrCol] || '',
+      naam: r[naamCol].trim(),
+      gewicht: gewicht(r[gewichtCol]),
+      uitslag: r[uitslagCol]?.trim() || '—'
+    }));
+
+  return {
+    titel,
+    resultaten: wedstrijdResultaten
+  };
+}
+
+function laadNaTabbladNamen() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    window.hsvOntvangNaTabbladen = tabs => {
+      const namen = new Map(
+        tabs.map(tab => [String(tab.gid), tab.name])
+      );
+
+      DATA.naMatches.forEach((wedstrijd, index) => {
+        if (!wedstrijd) return;
+
+        const naam = namen.get(NA_WEDSTRIJD_IDS[index]);
+        if (naam) wedstrijd.titel = naam;
+      });
+
+      delete window.hsvOntvangNaTabbladen;
+      script.remove();
+      resolve();
+    };
+
+    script.onerror = () => {
+      delete window.hsvOntvangNaTabbladen;
+      script.remove();
+      reject(new Error('Na-competitietabbladnamen konden niet worden opgehaald'));
+    };
+
+    script.src = NA_TABBLADEN_URL + '?callback=hsvOntvangNaTabbladen';
+    document.head.appendChild(script);
+  });
+}
 const ZONDAG_TITELS = [
   'Leo Pennings',
   'Cor de Bruijn',
