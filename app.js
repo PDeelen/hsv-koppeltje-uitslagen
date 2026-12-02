@@ -174,7 +174,7 @@ async function laadWedstrijden() {
   console.log('Wedstrijden verwerkt.');
 }
 
-}// Eindstand Na-competitie
+// Eindstand Na-competitie
 async function laadNaEindstand() {
   try {
     const url = `${NA_BASIS_URL}${NA_EINDSTAND_ID}&single=true&output=csv`;
