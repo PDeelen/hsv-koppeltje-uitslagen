@@ -698,14 +698,17 @@ function gewicht(v) {
 document.querySelectorAll('nav button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
-localStorage.setItem('hsv-laatste-tab', view);
+    localStorage.setItem('hsv-laatste-tab', view);
 
     document.querySelectorAll('nav button').forEach(x =>
-      x.classList.toggle('active', x === b)
+      x.classList.toggle('active', x.dataset.view === view)
     );
 
     render();
   })
+);
+document.querySelectorAll('nav button').forEach(b =>
+  b.classList.toggle('active', b.dataset.view === view)
 );
 
 function esc(s) {
