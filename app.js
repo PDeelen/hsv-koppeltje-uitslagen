@@ -79,17 +79,6 @@ fetch('data.json')
     document.querySelectorAll('nav button').forEach(b =>
       b.classList.toggle('active', b.dataset.view === view)
     );
-setTimeout(() => {
-  const actieveKnop = document.querySelector('nav button.active');
-
-  if (actieveKnop) {
-    actieveKnop.scrollIntoView({
-      behavior: 'auto',
-      block: 'nearest',
-      inline: 'center'
-    });
-  }
-}, 300);
 
     render();
   })
@@ -722,9 +711,21 @@ document.querySelectorAll('nav button').forEach(b =>
     render();
   })
 );
-document.querySelectorAll('nav button').forEach(b =>
-  b.classList.toggle('active', b.dataset.view === view)
-);
+function herstelNavigatie() {
+  const knoppen = document.querySelectorAll('#tabs button');
+
+  knoppen.forEach(b =>
+    b.classList.toggle('active', b.dataset.view === view)
+  );
+
+  const actieveKnop = document.querySelector('#tabs button.active');
+
+  if (actieveKnop) {
+    document.querySelector('#tabs').scrollLeft =
+      actieveKnop.offsetLeft -
+      (document.querySelector('#tabs').clientWidth - actieveKnop.offsetWidth) / 2;
+  }
+}
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
