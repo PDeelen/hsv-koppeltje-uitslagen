@@ -79,6 +79,15 @@ fetch('data.json')
     document.querySelectorAll('nav button').forEach(b =>
       b.classList.toggle('active', b.dataset.view === view)
     );
+    const actieveKnop = document.querySelector('nav button.active');
+
+if (actieveKnop) {
+  actieveKnop.scrollIntoView({
+    behavior: 'instant',
+    block: 'nearest',
+    inline: 'center'
+  });
+}
 
     render();
   })
