@@ -526,3 +526,10 @@ footer {
     padding-bottom: 30px;
   }
 }
+
+/* Namen in de eindstand altijd op één regel */
+.table-wrap table td:nth-child(2) {
+  white-space: nowrap !important;
+  min-width: 150px;
+  width: 150px;
+}
