@@ -1,5 +1,5 @@
 
-const CACHE = 'hsv-koppeltje-2027-v5';
+const CACHE = 'hsv-koppeltje-2027-v6';
 
 const FILES = [
   './',
