@@ -57,9 +57,17 @@ fetch('data.json')
     if (!r.ok) throw new Error('data.json niet gevonden');
     return r.json();
   })
-  .then(async d => {
+.then(async d => {
     DATA = d;
 
+    // Eerst direct de opgeslagen gegevens tonen
+    render();
+
+    requestAnimationFrame(() => {
+      herstelNavigatie();
+    });
+
+    // Daarna actuele gegevens ophalen
     await Promise.all([
       laadEindstand(),
       laadWedstrijden(),
@@ -76,13 +84,12 @@ fetch('data.json')
       console.error(error);
     }
 
-render();
+    // Actuele gegevens tonen
+    render();
 
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    herstelNavigatie();
-  });
-});
+    requestAnimationFrame(() => {
+      herstelNavigatie();
+    });
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
