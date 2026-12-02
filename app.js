@@ -79,7 +79,9 @@ fetch('data.json')
 render();
 
 requestAnimationFrame(() => {
-  herstelNavigatie();
+  requestAnimationFrame(() => {
+    herstelNavigatie();
+  });
 });
   })
   .catch(error => {
