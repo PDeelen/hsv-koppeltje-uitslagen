@@ -657,18 +657,22 @@ requestAnimationFrame(() => {
 function herstelNavigatie() {
   const tabs = document.querySelector('#tabs');
 
+  if (!tabs) return;
+
   tabs.querySelectorAll('button').forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
   });
 
-  const actieveKnop = tabs.querySelector('button.active');
+  const actieveKnop = tabs.querySelector(
+    `button[data-view="${view}"]`
+  );
 
   if (actieveKnop) {
-    tabs.scrollLeft = Math.max(
-      0,
-      actieveKnop.offsetLeft -
-      (tabs.clientWidth - actieveKnop.offsetWidth) / 2
-    );
+    actieveKnop.scrollIntoView({
+      behavior: 'instant',
+      block: 'nearest',
+      inline: 'center'
+    });
   }
 }
 
