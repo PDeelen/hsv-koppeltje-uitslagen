@@ -60,23 +60,27 @@ fetch('data.json')
   .then(async d => {
     DATA = d;
 
-await Promise.all([
-  laadEindstand(),
-  laadWedstrijden(),
-  laadGrootsteVis(),
-  laadZondagWedstrijden(),
-  laadNaCompetitie(),
-  laadNaEindstand()
-]);
+    await Promise.all([
+      laadEindstand(),
+      laadWedstrijden(),
+      laadGrootsteVis(),
+      laadZondagWedstrijden(),
+      laadNaCompetitie(),
+      laadNaEindstand()
+    ]);
 
-try {
-  await laadTabbladNamen();
-  console.log('Tabbladnamen geladen.');
-} catch (error) {
-  console.error(error);
-}
+    try {
+      await laadTabbladNamen();
+      console.log('Tabbladnamen geladen.');
+    } catch (error) {
+      console.error(error);
+    }
 
-render();
+    document.querySelectorAll('nav button').forEach(b =>
+      b.classList.toggle('active', b.dataset.view === view)
+    );
+
+    render();
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
