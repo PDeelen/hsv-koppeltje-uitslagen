@@ -76,9 +76,7 @@ fetch('data.json')
       console.error(error);
     }
 
-    document.querySelectorAll('nav button').forEach(b =>
-      b.classList.toggle('active', b.dataset.view === view)
-    );
+herstelNavigatie();
 
     render();
   })
@@ -699,15 +697,12 @@ function gewicht(v) {
   return n ? Number(n) : 0;
 }
 
-document.querySelectorAll('nav button').forEach(b =>
+document.querySelectorAll('#tabs button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
     localStorage.setItem('hsv-laatste-tab', view);
 
-    document.querySelectorAll('nav button').forEach(x =>
-      x.classList.toggle('active', x.dataset.view === view)
-    );
-
+    herstelNavigatie();
     render();
   })
 );
@@ -724,6 +719,19 @@ function herstelNavigatie() {
     document.querySelector('#tabs').scrollLeft =
       actieveKnop.offsetLeft -
       (document.querySelector('#tabs').clientWidth - actieveKnop.offsetWidth) / 2;
+  }
+}
+function herstelNavigatie() {
+  const tabs = document.querySelector('#tabs');
+  const actieveKnop = tabs.querySelector('button[data-view="' + view + '"]');
+
+  tabs.querySelectorAll('button').forEach(b =>
+    b.classList.toggle('active', b.dataset.view === view)
+  );
+
+  if (actieveKnop) {
+    tabs.scrollLeft = actieveKnop.offsetLeft -
+      (tabs.clientWidth - actieveKnop.offsetWidth) / 2;
   }
 }
 
