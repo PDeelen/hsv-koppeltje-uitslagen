@@ -50,7 +50,7 @@ const csvUrl = id =>
   `${BASIS_URL}${id}&single=true&output=csv`;
 
 let DATA;
-let view = 'stand';
+let view = localStorage.getItem('hsv-laatste-tab') || 'stand';
 
 fetch('data.json')
   .then(r => {
@@ -698,6 +698,7 @@ function gewicht(v) {
 document.querySelectorAll('nav button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
+localStorage.setItem('hsv-laatste-tab', view);
 
     document.querySelectorAll('nav button').forEach(x =>
       x.classList.toggle('active', x === b)
