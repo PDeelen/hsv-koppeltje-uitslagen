@@ -763,7 +763,7 @@ function render() {
     const rows = DATA.stand.map(x =>
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
-        <td><b>${esc(x.naam)}</b></td>
+        <td style="white-space:nowrap"><b>${esc(x.naam)}</b></td>
         <td class="num">${esc(x.punten)}</td>
         <td style="text-align:center;color:#16803c;font-weight:bold">
           ${esc(x.prijzen ?? '—')}
