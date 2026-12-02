@@ -707,31 +707,20 @@ document.querySelectorAll('#tabs button').forEach(b =>
   })
 );
 function herstelNavigatie() {
-  const knoppen = document.querySelectorAll('#tabs button');
-
-  knoppen.forEach(b =>
-    b.classList.toggle('active', b.dataset.view === view)
-  );
-
-  const actieveKnop = document.querySelector('#tabs button.active');
-
-  if (actieveKnop) {
-    document.querySelector('#tabs').scrollLeft =
-      actieveKnop.offsetLeft -
-      (document.querySelector('#tabs').clientWidth - actieveKnop.offsetWidth) / 2;
-  }
-}
-function herstelNavigatie() {
   const tabs = document.querySelector('#tabs');
-  const actieveKnop = tabs.querySelector('button[data-view="' + view + '"]');
 
-  tabs.querySelectorAll('button').forEach(b =>
-    b.classList.toggle('active', b.dataset.view === view)
-  );
+  tabs.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+
+  const actieveKnop = tabs.querySelector('button.active');
 
   if (actieveKnop) {
-    tabs.scrollLeft = actieveKnop.offsetLeft -
-      (tabs.clientWidth - actieveKnop.offsetWidth) / 2;
+    tabs.scrollLeft = Math.max(
+      0,
+      actieveKnop.offsetLeft -
+      (tabs.clientWidth - actieveKnop.offsetWidth) / 2
+    );
   }
 }
 
