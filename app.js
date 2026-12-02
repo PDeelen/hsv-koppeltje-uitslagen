@@ -744,7 +744,28 @@ function render() {
         </div>
       </details>`;
     }).join('') || '<p class="empty">Geen zondaguitslagen beschikbaar.</p>';
+  } else if (view === 'nacompetitie') {
+    const wedstrijden = (DATA.naMatches || []).filter(Boolean);
 
+    el.innerHTML = `<div class="panel">
+      <h2>Na-competitie</h2>
+      ${wedstrijden.map(wedstrijd => `
+        <details>
+          <summary>${wedstrijd.titel}</summary>
+          <div style="margin-top:12px">
+            ${table(
+              ['Nr.','Naam','Gewicht','Uitslag'],
+              wedstrijd.resultaten.map(r => [
+                r.nr,
+                r.naam,
+                r.gewicht,
+                r.uitslag
+              ])
+            )}
+          </div>
+        </details>
+      `).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
+    </div>`;
   } else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
       <h2>Zoek een deelnemer</h2>
