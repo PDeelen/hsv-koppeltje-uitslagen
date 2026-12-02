@@ -171,64 +171,7 @@ async function laadWedstrijden() {
 
   console.log('Wedstrijden verwerkt.');
 }
-// Eindstand Na-competitie
-async function laadNaEindstand() {
-  try {
-    const url = `${NA_BASIS_URL}${NA_EINDSTAND_ID}&single=true&output=csv`;
-    const response = await fetch(url, { cache: 'no-store' });
 
-    if (!response.ok) {
-      throw new Error('Na-eindstand kon niet worden geladen');
-    }
-
-    const regels = parseCSV(await response.text());
-
-    const headerIndex = regels.findIndex(r => {
-      const h = r.map(c => c.trim().toLowerCase());
-      return h.includes('plaats') &&
-        h.includes('naam') &&
-        h.includes('punten') &&
-        h.includes('totaal gew.');
-    });
-
-    if (headerIndex === -1) {
-      throw new Error('Kolomkoppen Na-eindstand niet gevonden');
-    }
-
-    const headers = regels[headerIndex].map(h =>
-      h.trim().toLowerCase()
-    );
-
-    const kolom = naam => headers.indexOf(naam);
-
-    const plaatsCol = kolom('plaats');
-    const naamCol = kolom('naam');
-    const totaalCol = kolom('totaal');
-    const prijzenCol = kolom('prijzen');
-    const gewichtCol = kolom('totaal gew.');
-    const af1Col = kolom('af 1');
-    const puntenCol = kolom('punten');
-
-    DATA.naStand = regels.slice(headerIndex + 1)
-      .filter(r => r[naamCol]?.trim())
-      .map(r => ({
-        plaats: r[plaatsCol],
-        naam: r[naamCol].trim(),
-        rondes: ['1','2','3','4','5'].map(n =>
-          r[kolom(n)] || '—'
-        ),
-        totaal: r[totaalCol] || '—',
-        prijzen: r[prijzenCol] || '—',
-        gewicht: gewicht(r[gewichtCol]),
-        af1: r[af1Col] || '—',
-        punten: r[puntenCol] || '—'
-      }));
-
-    console.log('Na-eindstand geladen.');
-
-  } catch (error) {
-    console.error('Na-eindstand niet geladen:', error);
-  }
 }// Eindstand Na-competitie
 async function laadNaEindstand() {
   try {
@@ -702,8 +645,11 @@ document.querySelectorAll('#tabs button').forEach(b =>
     view = b.dataset.view;
     localStorage.setItem('hsv-laatste-tab', view);
 
-    herstelNavigatie();
-    render();
+render();
+
+requestAnimationFrame(() => {
+  herstelNavigatie();
+});
   })
 );
 function herstelNavigatie() {
