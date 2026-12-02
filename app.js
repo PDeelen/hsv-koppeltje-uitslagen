@@ -76,9 +76,11 @@ fetch('data.json')
       console.error(error);
     }
 
-herstelNavigatie();
+render();
 
-    render();
+requestAnimationFrame(() => {
+  herstelNavigatie();
+});
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
