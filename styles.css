@@ -527,9 +527,14 @@ footer {
   }
 }
 
-/* Namen in de eindstand altijd op één regel */
+/* Namen in de eindstanden op één regel */
 .table-wrap table td:nth-child(2) {
   white-space: nowrap !important;
-  min-width: 150px;
-  width: 150px;
+  width: 1%;
+}
+
+/* Hoofdcompetitie en na-competitie */
+.table-wrap table {
+  width: max-content;
+  min-width: 100%;
 }
