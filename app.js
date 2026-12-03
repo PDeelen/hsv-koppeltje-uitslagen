@@ -350,7 +350,7 @@ function laadNaTabbladNamen() {
       reject(new Error('Na-competitietabbladnamen konden niet worden opgehaald'));
     };
 
-    script.src = NA_TABBLADEN_URL + '?callback=hsvOntvangNaTabbladen';
+    script.src = NA_TABBLADEN_URL + '?callback=hsvOntvangNaTabbladen&t=' + Date.now();
     document.head.appendChild(script);
   });
 }
@@ -558,7 +558,7 @@ function laadTabbladNamen() {
       reject(new Error('Tabbladnamen konden niet worden opgehaald'));
     };
 
-    script.src = TABBLADEN_URL + '?callback=hsvOntvangTabbladen';
+    script.src = TABBLADEN_URL + '?callback=hsvOntvangTabbladen&t=' + Date.now();
     document.head.appendChild(script);
   });
 }
