@@ -328,25 +328,56 @@ async function laadNaWedstrijd(id, index) {
 
 function laadNaTabbladNamen() {
   return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
 
-    window.hsvOntvangNaTabbladen = tabs => {
+    function verwerkNamen(tabs) {
       const namen = new Map(
         tabs.map(tab => [String(tab.gid), tab.name])
       );
 
-DATA.naMatches.forEach((wedstrijd, index) => {
-  if (!wedstrijd) return;
+      let aangepast = 0;
 
-  const id = String(NA_WEDSTRIJD_IDS[index]);
-  const naam = namen.get(id);
+      DATA.naMatches.forEach((wedstrijd, index) => {
+        if (!wedstrijd) return;
 
-  if (naam) {
-    wedstrijd.titel = naam;
-  }
-});
+        const id = String(NA_WEDSTRIJD_IDS[index]);
+        const naam = namen.get(id);
+
+        if (naam) {
+          wedstrijd.titel = naam;
+          aangepast++;
+        }
+      });
 
       render();
+      return aangepast;
+    }
+
+    // Eerst eerder opgeslagen namen gebruiken
+    try {
+      const opgeslagen = localStorage.getItem('hsv-na-tabbladnamen');
+
+      if (opgeslagen) {
+        verwerkNamen(JSON.parse(opgeslagen));
+        console.log('Opgeslagen na-competitienamen toegepast.');
+      }
+    } catch (error) {
+      console.error('Opgeslagen namen konden niet worden gelezen:', error);
+    }
+
+    // Daarna de actuele namen ophalen
+    const script = document.createElement('script');
+
+    window.hsvOntvangNaTabbladen = tabs => {
+      const aangepast = verwerkNamen(tabs);
+
+      if (aangepast > 0) {
+        localStorage.setItem(
+          'hsv-na-tabbladnamen',
+          JSON.stringify(tabs)
+        );
+      }
+
+      console.log('Nieuwe na-competitienamen verwerkt:', aangepast);
 
       delete window.hsvOntvangNaTabbladen;
       script.remove();
