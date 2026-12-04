@@ -8,7 +8,9 @@ const GROOTSTE_VIS_ID = '1907916483';
 // Na-competitie
 const NA_BASIS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQdUVlSqBlW7sTMUJa5Z78pPG9o-DnwJS-7zBXpiU7pOJSbWIfHES7bbs-iL_GSt560M-jXc1rZvcOe/pub?gid=';
 
-const NA_TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbwEhmEJVThg25pr2lPCD0v8Vx4foRR-6dWrweFcbH5hRNzeWKadCQOB3rLxAs5XlEYCfA/exec';
+
+const NA_TABBLADEN_URL = 'https://script.google.com/macros/s/AKfycbwEhmEJVThg25pr2lPCD0v8X4foRR-6dWrweFcbH5hRNzeWKadCQOB3rLxAs5XlEYCfA/exec';
+
 
 const NA_EINDSTAND_ID = '336202527';
 
