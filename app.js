@@ -323,16 +323,17 @@ async function laadNaWedstrijd(id, index) {
   };
 }
 
+
 function laadNaTabbladNamen() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
 
     window.hsvOntvangNaTabbladen = tabs => {
-      console.log('Ontvangen namen:', tabs);
-
       const namen = new Map(
         tabs.map(tab => [String(tab.gid), tab.name])
       );
+
+      let aangepast = 0;
 
       DATA.naMatches.forEach((wedstrijd, index) => {
         if (!wedstrijd) return;
@@ -340,9 +341,16 @@ function laadNaTabbladNamen() {
         const id = String(NA_WEDSTRIJD_IDS[index]);
         const naam = namen.get(id);
 
-        console.log('Wedstrijd:', id, 'Nieuwe naam:', naam);
+        if (naam) {
+          wedstrijd.titel = 'TEST OK - ' + naam;
+          aangepast++;
+        }
+      });
 
-        if (naam) wedstrijd.titel = naam;
+      console.log('TEST NA-COMPETITIE:', {
+        ontvangen: tabs.length,
+        aangepast: aangepast,
+        wedstrijden: DATA.naMatches
       });
 
       render();
@@ -364,6 +372,7 @@ function laadNaTabbladNamen() {
     document.head.appendChild(script);
   });
 }
+
 const ZONDAG_TITELS = [
   'Leo Pennings',
   'Cor de Bruijn',
