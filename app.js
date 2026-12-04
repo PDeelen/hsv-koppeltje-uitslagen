@@ -328,6 +328,7 @@ function laadNaTabbladNamen() {
     const script = document.createElement('script');
 
     window.hsvOntvangNaTabbladen = tabs => {
+      console.log('Na-competitie namen ontvangen:', tabs);
       const namen = new Map(
         tabs.map(tab => [String(tab.gid), tab.name])
       );
