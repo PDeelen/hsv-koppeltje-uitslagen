@@ -349,12 +349,6 @@ function laadNaTabbladNamen() {
         }
       });
 
-      console.log('TEST NA-COMPETITIE:', {
-        ontvangen: tabs.length,
-        aangepast: aangepast,
-        wedstrijden: DATA.naMatches
-      });
-
       render();
 
       delete window.hsvOntvangNaTabbladen;
