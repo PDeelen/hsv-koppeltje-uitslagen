@@ -335,19 +335,16 @@ function laadNaTabbladNamen() {
         tabs.map(tab => [String(tab.gid), tab.name])
       );
 
-      let aangepast = 0;
+DATA.naMatches.forEach((wedstrijd, index) => {
+  if (!wedstrijd) return;
 
-      DATA.naMatches.forEach((wedstrijd, index) => {
-        if (!wedstrijd) return;
+  const id = String(NA_WEDSTRIJD_IDS[index]);
+  const naam = namen.get(id);
 
-        const id = String(NA_WEDSTRIJD_IDS[index]);
-        const naam = namen.get(id);
-
-        if (naam) {
-          wedstrijd.titel = naam;
-          aangepast++;
-        }
-      });
+  if (naam) {
+    wedstrijd.titel = naam;
+  }
+});
 
       render();
 
