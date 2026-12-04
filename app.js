@@ -328,7 +328,8 @@ function laadNaTabbladNamen() {
     const script = document.createElement('script');
 
     window.hsvOntvangNaTabbladen = tabs => {
-      console.log('Na-competitie namen ontvangen:', tabs);
+      console.log('Ontvangen namen:', tabs);
+
       const namen = new Map(
         tabs.map(tab => [String(tab.gid), tab.name])
       );
@@ -336,9 +337,15 @@ function laadNaTabbladNamen() {
       DATA.naMatches.forEach((wedstrijd, index) => {
         if (!wedstrijd) return;
 
-        const naam = namen.get(NA_WEDSTRIJD_IDS[index]);
+        const id = String(NA_WEDSTRIJD_IDS[index]);
+        const naam = namen.get(id);
+
+        console.log('Wedstrijd:', id, 'Nieuwe naam:', naam);
+
         if (naam) wedstrijd.titel = naam;
       });
+
+      render();
 
       delete window.hsvOntvangNaTabbladen;
       script.remove();
@@ -348,10 +355,12 @@ function laadNaTabbladNamen() {
     script.onerror = () => {
       delete window.hsvOntvangNaTabbladen;
       script.remove();
-      reject(new Error('Na-competitietabbladnamen konden niet worden opgehaald'));
+      reject(new Error('Na-tabbladnamen niet opgehaald'));
     };
 
-    script.src = NA_TABBLADEN_URL + '?callback=hsvOntvangNaTabbladen&t=' + Date.now();
+    script.src = NA_TABBLADEN_URL +
+      '?callback=hsvOntvangNaTabbladen&t=' + Date.now();
+
     document.head.appendChild(script);
   });
 }
