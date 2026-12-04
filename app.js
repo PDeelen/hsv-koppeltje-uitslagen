@@ -344,7 +344,7 @@ function laadNaTabbladNamen() {
         const naam = namen.get(id);
 
         if (naam) {
-          wedstrijd.titel = 'TEST OK - ' + naam;
+          wedstrijd.titel = naam;
           aangepast++;
         }
       });
