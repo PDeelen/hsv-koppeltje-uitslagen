@@ -349,7 +349,10 @@ function laadNaTabbladNamen() {
         }
       });
 
-      console.log('Na-competitie: aantal bijgewerkte namen:', aangepast);
+      console.log(
+        'Na-competitie: bijgewerkte namen:',
+        aangepast
+      );
 
       render();
 
