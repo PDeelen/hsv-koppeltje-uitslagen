@@ -423,6 +423,65 @@ async function laadZondagWedstrijden() {
 }
 
 
+function laadZondagTabbladNamen() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    window.hsvOntvangZondagTabbladen = tabs => {
+      const namen = new Map(
+        tabs.map(tab => [String(tab.gid), tab.name])
+      );
+
+      let aangepast = 0;
+
+      DATA.zondag.forEach((wedstrijd, index) => {
+        if (!wedstrijd) return;
+
+        const id = String(ZONDAG_WEDSTRIJDEN[index]);
+        const naam = namen.get(id);
+
+        if (naam) {
+          const titel = naam.trim();
+
+          const match = titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.titel = match[2].trim();
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
+
+          aangepast++;
+        }
+      });
+
+      console.log(
+        'Zondagwedstrijden: bijgewerkte datums:',
+        aangepast
+      );
+
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      resolve();
+    };
+
+    script.onerror = () => {
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      reject(new Error('Zondag-tabbladnamen niet opgehaald'));
+    };
+
+    script.src = ZONDAG_TABBLADEN_URL +
+      '?callback=hsvOntvangZondagTabbladen&t=' + Date.now();
+
+    document.head.appendChild(script);
+  });
+}
+
+
+
 async function laadZondagWedstrijd(id, index) {
   const url = `${ZONDAG_BASIS_URL}${id}&single=true&output=csv`;
 
