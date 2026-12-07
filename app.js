@@ -1151,7 +1151,70 @@ const standRows = (DATA.naStand || []).map(x =>
     </div>`;
   }
 }
+function toonRecenteWedstrijden() {
+  const box = document.querySelector('#recent-results');
+  if (!box) return;
 
+  const wedstrijden = [
+    ...(DATA.matches || []),
+    ...(DATA.naMatches || [])
+  ];
+
+  const recent = wedstrijden
+    .filter(w => w.datumISO && w.resultaten && w.resultaten.length)
+    .sort((a, b) => b.datumISO.localeCompare(a.datumISO))
+    .slice(0, 3);
+
+  if (!recent.length) {
+    box.innerHTML = `
+      <h2 class="section-title">Recente uitslagen</h2>
+      <p class="empty">Er zijn nog geen recente uitslagen beschikbaar.</p>
+    `;
+    return;
+  }
+
+  box.innerHTML = `
+    <h2 class="section-title">Recente uitslagen</h2>
+
+    <div class="recent-grid">
+      ${recent.map(w => {
+        const top3 = [...w.resultaten]
+          .filter(r => Number.isFinite(Number(r.gewicht)))
+          .sort((a, b) => Number(b.gewicht) - Number(a.gewicht))
+          .slice(0, 3);
+
+        return `
+          <div class="panel recent-card">
+            <div class="recent-date">${esc(w.datum || '')}</div>
+            <h3>${esc(w.titel)}</h3>
+
+            ${top3.map((r, index) => `
+              <div class="recent-result-row">
+                <span class="recent-rank">${index + 1}</span>
+                <strong>${esc(r.naam)}</strong>
+                <span>${grams(r.gewicht)}</span>
+              </div>
+            `).join('')}
+
+            <button class="recent-button" data-view="wedstrijden">
+              Bekijk wedstrijden →
+            </button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  box.querySelectorAll('.recent-button').forEach(button => {
+    button.addEventListener('click', () => {
+      view = button.dataset.view;
+      render();
+      herstelNavigatie();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+  
 function person(q) {
   const box = document.querySelector('#person');
   if (!box) return;
