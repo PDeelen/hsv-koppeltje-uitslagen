@@ -962,7 +962,7 @@ function render() {
 
       </section>
     `;
-
+toonRecenteWedstrijden();
     // Navigatie van de zes starttegels
     el.querySelectorAll('.dashboard-tile').forEach(button => {
       button.addEventListener('click', () => {
