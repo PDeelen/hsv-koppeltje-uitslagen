@@ -52,7 +52,7 @@ const csvUrl = id =>
   `${BASIS_URL}${id}&single=true&output=csv`;
 
 let DATA;
-let view = localStorage.getItem('hsv-laatste-tab') || 'stand';
+let view = 'home';
 
 fetch('data.json')
   .then(r => {
