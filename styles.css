@@ -538,3 +538,174 @@ footer {
   width: max-content;
   min-width: 100%;
 }
+/* =================================
+   STARTPAGINA HSV 'T KOPPELTJE
+================================= */
+
+.home-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #124f75, #1976a5);
+  color: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(18, 79, 117, 0.18);
+}
+
+.welcome-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.welcome-card h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.welcome-card p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.section-title {
+  color: #124f75;
+  font-size: 22px;
+  margin: 30px 0 18px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.dashboard-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 9px;
+  padding: 22px;
+  min-height: 145px;
+  border: 1px solid #d0e4f5;
+  border-radius: 16px;
+  background: white;
+  color: #124f75;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(18, 79, 117, 0.13);
+}
+
+.tile-icon {
+  font-size: 30px;
+}
+
+.dashboard-tile strong {
+  font-size: 17px;
+}
+
+.dashboard-tile small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.recent-card {
+  padding: 20px;
+  border: 1px solid #d0e4f5;
+  border-radius: 16px;
+  background: white;
+}
+
+.recent-date {
+  color: #1680a8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.recent-card h3 {
+  color: #124f75;
+  margin: 8px 0 18px;
+}
+
+.recent-result-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eaf1f6;
+  font-size: 13px;
+}
+
+.recent-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eaf4fb;
+  color: #124f75;
+  font-weight: bold;
+}
+
+.recent-button {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #124f75;
+  color: white;
+  cursor: pointer;
+}
+
+/* Mobiele weergave */
+
+@media (max-width: 700px) {
+  .welcome-card {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .welcome-card img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .welcome-card h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .dashboard-tile {
+    min-height: 130px;
+    padding: 15px;
+  }
+
+  .recent-grid {
+    grid-template-columns: 1fr;
+  }
+}
