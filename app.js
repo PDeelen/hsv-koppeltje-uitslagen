@@ -396,6 +396,7 @@ const ZONDAG_TITELS = [
   'Koppelwedstrijd'
 ];
 
+
 async function laadZondagWedstrijden() {
   DATA.zondag = [];
 
@@ -417,7 +418,10 @@ async function laadZondagWedstrijden() {
   });
 
   console.log('Zondagwedstrijden verwerkt.');
+
+  await laadZondagTabbladNamen();
 }
+
 
 async function laadZondagWedstrijd(id, index) {
   const url = `${ZONDAG_BASIS_URL}${id}&single=true&output=csv`;
