@@ -550,6 +550,7 @@ async function laadWedstrijd(id, index) {
   };
 }
 
+
 function laadTabbladNamen() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -563,7 +564,16 @@ function laadTabbladNamen() {
         const naam = namen.get(WEDSTRIJD_IDS[index]);
 
         if (naam) {
-          wedstrijd.titel = naam;
+          wedstrijd.titel = naam.trim();
+
+          const match = wedstrijd.titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
         }
       });
 
@@ -578,10 +588,13 @@ function laadTabbladNamen() {
       reject(new Error('Tabbladnamen konden niet worden opgehaald'));
     };
 
-    script.src = TABBLADEN_URL + '?callback=hsvOntvangTabbladen&t=' + Date.now();
+    script.src = TABBLADEN_URL +
+      '?callback=hsvOntvangTabbladen&t=' + Date.now();
+
     document.head.appendChild(script);
   });
 }
+
 
 async function laadGrootsteVis() {
   try {
