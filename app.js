@@ -326,6 +326,7 @@ async function laadNaWedstrijd(id, index) {
 }
 
 
+
 function laadNaTabbladNamen() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -344,7 +345,17 @@ function laadNaTabbladNamen() {
         const naam = namen.get(id);
 
         if (naam) {
-          wedstrijd.titel = naam;
+          wedstrijd.titel = naam.trim();
+
+          const match = wedstrijd.titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
+
           aangepast++;
         }
       });
@@ -373,6 +384,7 @@ function laadNaTabbladNamen() {
     document.head.appendChild(script);
   });
 }
+
 
 const ZONDAG_TITELS = [
   'Leo Pennings',
