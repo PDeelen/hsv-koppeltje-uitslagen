@@ -902,9 +902,78 @@ function table(headers, rows) {
 }
 
 function render() {
+function render() {
   const el = document.querySelector('#content');
 
-  if (view === 'stand') {
+  if (view === 'home') {
+
+    el.innerHTML = `
+      <section class="home-dashboard">
+
+        <div class="welcome-card">
+          <img src="logo.png" alt="HSV 't Koppeltje">
+          <div>
+            <h2>Welkom bij HSV ’t Koppeltje</h2>
+            <p>Alle uitslagen en wedstrijdresultaten van ${JAAR}</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Bekijk de uitslagen</h2>
+
+        <div class="dashboard-grid">
+          <button class="dashboard-tile" data-view="stand">
+            <span class="tile-icon">🏆</span>
+            <strong>Eindstand</strong>
+            <small>Bekijk het klassement</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="wedstrijden">
+            <span class="tile-icon">🎣</span>
+            <strong>Wedstrijden</strong>
+            <small>Alle competitie-uitslagen</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="zondag">
+            <span class="tile-icon">☀️</span>
+            <strong>Zondagwedstrijden</strong>
+            <small>Bekijk de zondagcompetitie</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="nacompetitie">
+            <span class="tile-icon">🥇</span>
+            <strong>Na-competitie</strong>
+            <small>Uitslagen en eindstand</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="deelnemers">
+            <span class="tile-icon">👥</span>
+            <strong>Deelnemers</strong>
+            <small>Zoek een visser</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="vissen">
+            <span class="tile-icon">🐟</span>
+            <strong>Grootste vis</strong>
+            <small>Bekijk de vangsten</small>
+          </button>
+        </div>
+
+        <div id="recent-results"></div>
+
+      </section>
+    `;
+
+    // Navigatie van de zes starttegels
+    el.querySelectorAll('.dashboard-tile').forEach(button => {
+      button.addEventListener('click', () => {
+        view = button.dataset.view;
+        render();
+        herstelNavigatie();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+  } else if (view === 'stand') {
     const rows = DATA.stand.map(x =>
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
