@@ -378,8 +378,10 @@ function laadNaTabbladNamen() {
       reject(new Error('Na-tabbladnamen niet opgehaald'));
     };
 
-    script.src = NA_TABBLADEN_URL +
+script.src = NA_TABBLADEN_URL +
       '?callback=hsvOntvangNaTabbladen&t=' + Date.now();
+
+console.log('Na-competitie JSONP URL:', script.src);
 
     document.head.appendChild(script);
   });
