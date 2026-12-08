@@ -52,7 +52,17 @@ const csvUrl = id =>
   `${BASIS_URL}${id}&single=true&output=csv`;
 
 let DATA;
-let view = localStorage.getItem('hsv-laatste-tab') || 'stand';
+const opgeslagenView = sessionStorage.getItem('hsv-view');
+
+let view = [
+  'home',
+  'stand',
+  'wedstrijden',
+  'zondag',
+  'nacompetitie',
+  'deelnemers',
+  'vissen'
+].includes(opgeslagenView) ? opgeslagenView : 'home';
 
 fetch('data.json')
   .then(r => {
@@ -326,6 +336,7 @@ async function laadNaWedstrijd(id, index) {
 }
 
 
+
 function laadNaTabbladNamen() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -344,7 +355,17 @@ function laadNaTabbladNamen() {
         const naam = namen.get(id);
 
         if (naam) {
-          wedstrijd.titel = naam;
+          wedstrijd.titel = naam.trim();
+
+          const match = wedstrijd.titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
+
           aangepast++;
         }
       });
@@ -367,12 +388,15 @@ function laadNaTabbladNamen() {
       reject(new Error('Na-tabbladnamen niet opgehaald'));
     };
 
-    script.src = NA_TABBLADEN_URL +
+script.src = NA_TABBLADEN_URL +
       '?callback=hsvOntvangNaTabbladen&t=' + Date.now();
+
+console.log('Na-competitie JSONP URL:', script.src);
 
     document.head.appendChild(script);
   });
 }
+
 
 const ZONDAG_TITELS = [
   'Leo Pennings',
@@ -383,6 +407,7 @@ const ZONDAG_TITELS = [
   'Marathon',
   'Koppelwedstrijd'
 ];
+
 
 async function laadZondagWedstrijden() {
   DATA.zondag = [];
@@ -405,7 +430,126 @@ async function laadZondagWedstrijden() {
   });
 
   console.log('Zondagwedstrijden verwerkt.');
+
+  await laadZondagTabbladNamen();
 }
+
+
+function laadZondagTabbladNamen() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    window.hsvOntvangZondagTabbladen = tabs => {
+      const namen = new Map(
+        tabs.map(tab => [String(tab.gid), tab.name])
+      );
+
+      let aangepast = 0;
+
+      DATA.zondag.forEach((wedstrijd, index) => {
+        if (!wedstrijd) return;
+
+        const id = String(ZONDAG_WEDSTRIJDEN[index]);
+        const naam = namen.get(id);
+
+        if (naam) {
+          const titel = naam.trim();
+
+          const match = titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.titel = match[2].trim();
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
+
+          aangepast++;
+        }
+      });
+
+      console.log(
+        'Zondagwedstrijden: bijgewerkte datums:',
+        aangepast
+      );
+
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      resolve();
+    };
+
+    script.onerror = () => {
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      reject(new Error('Zondag-tabbladnamen niet opgehaald'));
+    };
+
+    script.src = ZONDAG_TABBLADEN_URL +
+      '?callback=hsvOntvangZondagTabbladen&t=' + Date.now();
+
+    document.head.appendChild(script);
+  });
+}
+
+function laadZondagTabbladNamen() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    window.hsvOntvangZondagTabbladen = tabs => {
+      const namen = new Map(
+        tabs.map(tab => [String(tab.gid), tab.name])
+      );
+
+      let aangepast = 0;
+
+      DATA.zondag.forEach((wedstrijd, index) => {
+        if (!wedstrijd) return;
+
+        const id = String(ZONDAG_WEDSTRIJDEN[index]);
+        const naam = namen.get(id);
+
+        if (naam) {
+          const titel = naam.trim();
+
+          const match = titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.titel = match[2].trim();
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
+
+          aangepast++;
+        }
+      });
+
+      console.log(
+        'Zondagwedstrijden: bijgewerkte datums:',
+        aangepast
+      );
+
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      resolve();
+    };
+
+    script.onerror = () => {
+      delete window.hsvOntvangZondagTabbladen;
+      script.remove();
+      reject(new Error('Zondag-tabbladnamen niet opgehaald'));
+    };
+
+    script.src = ZONDAG_TABBLADEN_URL +
+      '?callback=hsvOntvangZondagTabbladen&t=' + Date.now();
+
+    document.head.appendChild(script);
+  });
+}
+
+
 
 async function laadZondagWedstrijd(id, index) {
   const url = `${ZONDAG_BASIS_URL}${id}&single=true&output=csv`;
@@ -550,6 +694,7 @@ async function laadWedstrijd(id, index) {
   };
 }
 
+
 function laadTabbladNamen() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -563,7 +708,16 @@ function laadTabbladNamen() {
         const naam = namen.get(WEDSTRIJD_IDS[index]);
 
         if (naam) {
-          wedstrijd.titel = naam;
+          wedstrijd.titel = naam.trim();
+
+          const match = wedstrijd.titel.match(
+            /^(\d+)\s+(.+?)\s+(\d{1,2}-\d{1,2}-\d{4})$/
+          );
+
+          if (match) {
+            wedstrijd.datum = match[3];
+            wedstrijd.datumISO = match[3].split('-').reverse().join('-');
+          }
         }
       });
 
@@ -578,10 +732,13 @@ function laadTabbladNamen() {
       reject(new Error('Tabbladnamen konden niet worden opgehaald'));
     };
 
-    script.src = TABBLADEN_URL + '?callback=hsvOntvangTabbladen&t=' + Date.now();
+    script.src = TABBLADEN_URL +
+      '?callback=hsvOntvangTabbladen&t=' + Date.now();
+
     document.head.appendChild(script);
   });
 }
+
 
 async function laadGrootsteVis() {
   try {
@@ -674,7 +831,6 @@ function gewicht(v) {
 document.querySelectorAll('#tabs button').forEach(b =>
   b.addEventListener('click', () => {
     view = b.dataset.view;
-    localStorage.setItem('hsv-laatste-tab', view);
 
 render();
 
@@ -755,9 +911,85 @@ function table(headers, rows) {
 }
 
 function render() {
-  const el = document.querySelector('#content');
+  sessionStorage.setItem('hsv-view', view);
 
-  if (view === 'stand') {
+  const el = document.querySelector('#content');
+  
+  document.body.classList.toggle('home-view', view === 'home');
+
+  if (view === 'home') {
+
+    el.innerHTML = `
+      <section class="home-dashboard">
+
+        <h2 class="section-title">Bekijk de uitslagen</h2>
+
+        <div class="dashboard-grid">
+          <button class="dashboard-tile" data-view="stand">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" /></svg>
+</span>
+            <strong>Eindstand</strong>
+            <small>Bekijk het klassement</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="wedstrijden">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><path d="M3 21 21 3M7 17l-3 3m8-11 3 3m-7-7 3 3M14 4l6 6M3 21h4" /></svg>
+</span>
+            <strong>Wedstrijden</strong>
+            <small>Alle competitie-uitslagen</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="zondag">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</span>
+            <strong>Zondagwedstrijden</strong>
+            <small>Bekijk de zondagcompetitie</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="nacompetitie">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm4 9v7m-4 0h8M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4"/></svg>
+</span>
+            <strong>Na-competitie</strong>
+            <small>Uitslagen en eindstand</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="deelnemers">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/></svg>
+</span>
+            <strong>Deelnemers</strong>
+            <small>Zoek een visser</small>
+          </button>
+
+          <button class="dashboard-tile" data-view="vissen">
+            <span class="tile-icon">
+  <svg viewBox="0 0 24 24"><path d="M3 12s4-6 11-6c3 0 5 2 7 6-2 4-4 6-7 6-7 0-11-6-11-6Z"/><path d="M3 12 1 8v8l2-4Zm11-2h.01"/></svg>
+</span>
+            <strong>Grootste vis</strong>
+            <small>Bekijk de vangsten</small>
+          </button>
+        </div>
+
+        <div id="recent-results"></div>
+
+      </section>
+    `;
+toonRecenteWedstrijden();
+    // Navigatie van de zes starttegels
+    el.querySelectorAll('.dashboard-tile').forEach(button => {
+      button.addEventListener('click', () => {
+        view = button.dataset.view;
+        render();
+        herstelNavigatie();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+  } else if (view === 'stand') {
     const rows = DATA.stand.map(x =>
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
@@ -934,8 +1166,87 @@ const standRows = (DATA.naStand || []).map(x =>
       ${table(['Nr.','Naam','Datum','Viswater','Lengte'], rows)}
     </div>`;
   }
+
+  if (view !== 'home') {
+    const homeButton = document.createElement('button');
+    homeButton.className = 'home-back-button';
+    homeButton.innerHTML = '<span class="home-icon">⌂</span> Terug naar overzicht';
+
+    homeButton.addEventListener('click', () => {
+      view = 'home';
+      render();
+      herstelNavigatie();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    el.prepend(homeButton);
+  }
 }
 
+function toonRecenteWedstrijden() {
+  const box = document.querySelector('#recent-results');
+  if (!box) return;
+
+  const wedstrijden = [
+    ...(DATA.matches || []),
+    ...(DATA.naMatches || [])
+  ];
+
+  const recent = wedstrijden
+    .filter(w => w.datumISO && w.resultaten && w.resultaten.length)
+    .sort((a, b) => b.datumISO.localeCompare(a.datumISO))
+    .slice(0, 3);
+
+  if (!recent.length) {
+    box.innerHTML = `
+      <h2 class="section-title">Recente uitslagen</h2>
+      <p class="empty">Er zijn nog geen recente uitslagen beschikbaar.</p>
+    `;
+    return;
+  }
+
+  box.innerHTML = `
+    <h2 class="section-title">Recente uitslagen</h2>
+
+    <div class="recent-grid">
+      ${recent.map(w => {
+        const top3 = [...w.resultaten]
+          .filter(r => Number.isFinite(Number(r.gewicht)))
+          .sort((a, b) => Number(b.gewicht) - Number(a.gewicht))
+          .slice(0, 3);
+
+        return `
+          <div class="panel recent-card">
+            <div class="recent-date">${esc(w.datum || '')}</div>
+            <h3>${esc(w.titel)}</h3>
+
+            ${top3.map((r, index) => `
+              <div class="recent-result-row">
+                <span class="recent-rank">${index + 1}</span>
+                <strong>${esc(r.naam)}</strong>
+                <span>${grams(r.gewicht)}</span>
+              </div>
+            `).join('')}
+
+            <button class="recent-button" data-view="wedstrijden">
+              Bekijk wedstrijden →
+            </button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  box.querySelectorAll('.recent-button').forEach(button => {
+    button.addEventListener('click', () => {
+      view = button.dataset.view;
+      render();
+      herstelNavigatie();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+  
 function person(q) {
   const box = document.querySelector('#person');
   if (!box) return;
