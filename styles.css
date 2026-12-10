@@ -766,18 +766,22 @@ footer {
   color: #124f75;
 }
 
-/* Podiumkleuren */
-.recent-result-row:nth-child(2) .recent-rank {
+/* Podiumkleuren recente uitslagen */
+
+/* 1e plaats - Goud */
+.recent-result-row:nth-child(3) .recent-rank {
   background: #fff1bd;
   color: #9a6b00;
 }
 
-.recent-result-row:nth-child(3) .recent-rank {
+/* 2e plaats - Zilver */
+.recent-result-row:nth-child(4) .recent-rank {
   background: #e8edf2;
   color: #536273;
 }
 
-.recent-result-row:nth-child(4) .recent-rank {
+/* 3e plaats - Brons */
+.recent-result-row:nth-child(5) .recent-rank {
   background: #f5dfd0;
   color: #99552c;
 }
