@@ -91,14 +91,8 @@ fetch('data.json')
 
     try {
       await laadTabbladNamen();
-// Actuele gegevens tonen zonder het zoekveld te vernieuwen
-const zoekveld = document.querySelector('#q');
-
-if (view === 'deelnemers' && zoekveld) {
-  person(zoekveld.value);
-} else {
-  render();
-}
+// Actuele gegevens tonen
+render();
 
 requestAnimationFrame(() => {
   herstelNavigatie();
