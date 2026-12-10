@@ -1301,13 +1301,32 @@ function toonRecenteWedstrijden() {
 
 
   
+
 function person(q) {
   const box = document.querySelector('#person');
   if (!box) return;
 
-  const names = DATA.deelnemers.filter(n =>
-    n.toLowerCase().includes(q.toLowerCase())
+  // Namen verzamelen uit alle wedstrijdonderdelen
+  const alleNamen = new Set(DATA.deelnemers || []);
+
+  (DATA.matches || []).forEach(m =>
+    (m.resultaten || []).forEach(r => alleNamen.add(r.naam))
   );
+
+  (DATA.naMatches || []).forEach(m =>
+    (m.resultaten || []).forEach(r => alleNamen.add(r.naam))
+  );
+
+  (DATA.zondag || []).forEach(m => {
+    if (!m) return;
+
+    (m.resultaten || []).forEach(r => alleNamen.add(r.naam));
+
+    (m.koppels || []).forEach(k => {
+      if (k.naam1) alleNamen.add(k.naam1);
+      if (k.naam2) alleNamen.add(k.naam2);
+    });
+  });
 
   if (!q.trim()) {
     box.innerHTML =
@@ -1315,40 +1334,147 @@ function person(q) {
     return;
   }
 
+  const names = [...alleNamen].filter(n =>
+    String(n).toLowerCase().includes(q.trim().toLowerCase())
+  );
+
   if (!names.length) {
     box.innerHTML = '<p class="empty">Geen deelnemer gevonden.</p>';
     return;
   }
 
   box.innerHTML = names.map(n => {
-    const standing = DATA.stand.find(x => x.naam === n);
+    const zoekNaam = n.trim().toLowerCase();
 
-    const results = DATA.matches
-      .map(m => ({
-        titel: m.titel,
-        r: m.resultaten.find(x => x.naam === n)
-      }))
-      .filter(x => x.r);
+    const standing = (DATA.stand || []).find(x =>
+      x.naam.trim().toLowerCase() === zoekNaam
+    );
 
-    const summary = standing
-      ? '<p><b>Eindstand:</b> plaats ' + standing.plaats +
-        ' · ' + standing.punten + ' punten · ' +
-        grams(standing.totaalGewicht) + '</p>'
-      : '';
+    const naStanding = (DATA.naStand || []).find(x =>
+      x.naam.trim().toLowerCase() === zoekNaam
+    );
 
-    const resultRows = results.map(x =>
-      '<tr><td>' + esc(x.titel) +
-      '</td><td class="num">' + grams(x.r.gewicht) +
-      '</td><td class="num">' + esc(x.r.uitslag) +
-      '</td></tr>'
+    const results = [];
+
+    // Gewone competitie
+    (DATA.matches || []).forEach(m => {
+      const r = (m.resultaten || []).find(x =>
+        x.naam.trim().toLowerCase() === zoekNaam
+      );
+
+      if (r) {
+        results.push({
+          onderdeel: 'Competitie',
+          titel: m.titel,
+          datum: m.datum || '',
+          datumISO: m.datumISO || '',
+          gewicht: r.gewicht,
+          uitslag: r.uitslag || '—'
+        });
+      }
+    });
+
+    // Na-competitie
+    (DATA.naMatches || []).forEach(m => {
+      const r = (m.resultaten || []).find(x =>
+        x.naam.trim().toLowerCase() === zoekNaam
+      );
+
+      if (r) {
+        results.push({
+          onderdeel: 'Na-competitie',
+          titel: m.titel,
+          datum: m.datum || '',
+          datumISO: m.datumISO || '',
+          gewicht: r.gewicht,
+          uitslag: r.uitslag || '—'
+        });
+      }
+    });
+
+    // Zondagwedstrijden
+    (DATA.zondag || []).forEach(m => {
+      if (!m) return;
+
+      if (m.koppels) {
+        m.koppels.forEach(k => {
+          const isDeelnemer =
+            k.naam1.trim().toLowerCase() === zoekNaam ||
+            k.naam2.trim().toLowerCase() === zoekNaam;
+
+          if (isDeelnemer) {
+            results.push({
+              onderdeel: 'Zondag (koppel)',
+              titel: m.titel,
+              datum: m.datum || '',
+              datumISO: m.datumISO || '',
+              gewicht: k.totaal,
+              uitslag: k.plaats || '—'
+            });
+          }
+        });
+      } else {
+        const r = (m.resultaten || []).find(x =>
+          x.naam.trim().toLowerCase() === zoekNaam
+        );
+
+        if (r) {
+          results.push({
+            onderdeel: 'Zondag',
+            titel: m.titel,
+            datum: m.datum || '',
+            datumISO: m.datumISO || '',
+            gewicht: r.gewicht,
+            uitslag: r.plaats || '—'
+          });
+        }
+      }
+    });
+
+    results.sort((a, b) =>
+      b.datumISO.localeCompare(a.datumISO)
+    );
+
+    const summary = `
+      ${standing ? `
+        <p><b>Eindstand competitie:</b>
+        plaats ${esc(standing.plaats)} ·
+        ${esc(standing.punten)} punten ·
+        ${grams(standing.totaalGewicht)}</p>
+      ` : ''}
+
+      ${naStanding ? `
+        <p><b>Eindstand na-competitie:</b>
+        plaats ${esc(naStanding.plaats)} ·
+        ${esc(naStanding.punten)} punten ·
+        ${grams(naStanding.gewicht)}</p>
+      ` : ''}
+    `;
+
+    const resultRows = results.map(r =>
+      `<tr>
+        <td>${esc(r.onderdeel)}</td>
+        <td>${esc(r.titel)}</td>
+        <td>${esc(r.datum)}</td>
+        <td class="num">${grams(r.gewicht)}</td>
+        <td>${esc(r.uitslag)}</td>
+      </tr>`
     ).join('');
 
-    return '<div class="panel"><h2>' + esc(n) + '</h2>' +
-      summary +
-      table(['Wedstrijd','Gewicht','Uitslag'], resultRows) +
-      '</div>';
+    return `
+      <div class="panel">
+        <h2>${esc(n)}</h2>
+        ${summary}
+        <p><b>Aantal wedstrijdresultaten:</b> ${results.length}</p>
+        ${table(
+          ['Onderdeel','Wedstrijd','Datum','Gewicht','Plaats / uitslag'],
+          resultRows
+        )}
+      </div>
+    `;
   }).join('');
 }
+
 
 
 if ('serviceWorker' in navigator) {
