@@ -1202,6 +1202,7 @@ const standRows = (DATA.naStand || []).map(x =>
 }
 
 
+
 function toonRecenteWedstrijden() {
   const box = document.querySelector('#recent-results');
   if (!box) return;
@@ -1263,7 +1264,9 @@ function toonRecenteWedstrijden() {
               </div>
             `).join('')}
 
-            <button class="recent-button" data-view="${w.view}">
+            <button class="recent-button"
+              data-view="${w.view}"
+              data-title="${esc(w.titel)}">
               Bekijk wedstrijd →
             </button>
           </div>
@@ -1274,13 +1277,28 @@ function toonRecenteWedstrijden() {
 
   box.querySelectorAll('.recent-button').forEach(button => {
     button.addEventListener('click', () => {
+      const titel = button.dataset.title;
       view = button.dataset.view;
+
       render();
       herstelNavigatie();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const details = [...document.querySelectorAll('#content details')]
+        .find(d =>
+          d.querySelector('summary b')?.textContent.trim() === titel
+        );
+
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
     });
   });
 }
+
 
   
 function person(q) {
