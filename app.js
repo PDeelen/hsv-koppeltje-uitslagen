@@ -89,8 +89,13 @@ fetch('data.json')
       laadNaEindstand()
     ]);
 
-    try {
-      await laadTabbladNamen();
+try {
+  await laadTabbladNamen();
+  console.log('Tabbladnamen geladen.');
+} catch (error) {
+  console.error(error);
+}
+
 // Actuele gegevens tonen
 render();
 
