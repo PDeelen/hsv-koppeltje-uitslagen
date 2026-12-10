@@ -370,6 +370,8 @@ function laadNaTabbladNamen() {
         aangepast
       );
 
+      render();
+
       delete window.hsvOntvangNaTabbladen;
       script.remove();
       resolve();
