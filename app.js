@@ -1201,13 +1201,32 @@ const standRows = (DATA.naStand || []).map(x =>
   }
 }
 
+
 function toonRecenteWedstrijden() {
   const box = document.querySelector('#recent-results');
   if (!box) return;
 
   const wedstrijden = [
-    ...(DATA.matches || []),
-    ...(DATA.naMatches || [])
+    ...(DATA.matches || []).map(w => ({
+      ...w,
+      view: 'wedstrijden'
+    })),
+    ...(DATA.naMatches || []).map(w => ({
+      ...w,
+      view: 'nacompetitie'
+    })),
+    ...(DATA.zondag || []).filter(Boolean).map(w => ({
+      ...w,
+      view: 'zondag',
+      resultaten: w.koppels
+        ? w.koppels.map(k => ({
+            naam: k.naam2
+              ? `${k.naam1} / ${k.naam2}`
+              : k.naam1,
+            gewicht: k.totaal
+          }))
+        : w.resultaten
+    }))
   ];
 
   const recent = wedstrijden
@@ -1225,7 +1244,6 @@ function toonRecenteWedstrijden() {
 
   box.innerHTML = `
     <h2 class="section-title">Recente uitslagen</h2>
-
     <div class="recent-grid">
       ${recent.map(w => {
         const top3 = [...w.resultaten]
@@ -1237,7 +1255,6 @@ function toonRecenteWedstrijden() {
           <div class="panel recent-card">
             <div class="recent-date">${esc(w.datum || '')}</div>
             <h3>${esc(w.titel)}</h3>
-
             ${top3.map((r, index) => `
               <div class="recent-result-row">
                 <span class="recent-rank">${index + 1}</span>
@@ -1246,8 +1263,8 @@ function toonRecenteWedstrijden() {
               </div>
             `).join('')}
 
-            <button class="recent-button" data-view="wedstrijden">
-              Bekijk wedstrijden →
+            <button class="recent-button" data-view="${w.view}">
+              Bekijk wedstrijd →
             </button>
           </div>
         `;
@@ -1264,6 +1281,7 @@ function toonRecenteWedstrijden() {
     });
   });
 }
+
   
 function person(q) {
   const box = document.querySelector('#person');
