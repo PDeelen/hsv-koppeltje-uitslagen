@@ -91,17 +91,18 @@ fetch('data.json')
 
     try {
       await laadTabbladNamen();
-      console.log('Tabbladnamen geladen.');
-    } catch (error) {
-      console.error(error);
-    }
+// Actuele gegevens tonen zonder het zoekveld te vernieuwen
+const zoekveld = document.querySelector('#q');
 
-    // Actuele gegevens tonen
-    render();
+if (view === 'deelnemers' && zoekveld) {
+  person(zoekveld.value);
+} else {
+  render();
+}
 
-    requestAnimationFrame(() => {
-      herstelNavigatie();
-    });
+requestAnimationFrame(() => {
+  herstelNavigatie();
+});
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
@@ -374,8 +375,6 @@ function laadNaTabbladNamen() {
         'Na-competitie: bijgewerkte namen:',
         aangepast
       );
-
-      render();
 
       delete window.hsvOntvangNaTabbladen;
       script.remove();
