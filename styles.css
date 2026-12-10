@@ -1066,3 +1066,9 @@ body:not(.home-view) #tabs {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+/* Alleen de namen in alle uitslagen links uitlijnen */
+.table-container td:nth-child(2),
+.table-wrap td:nth-child(2) {
+  text-align: left !important;
+}
