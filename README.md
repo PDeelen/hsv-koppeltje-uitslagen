@@ -1,2 +1,2 @@
 # hsv-koppeltje-uitslagen
-Android app wedstrijdresultaten HSV ’t Koppeltje 
+Android app wedstrijdresultaten HSV ’t Koppeltje
