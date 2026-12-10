@@ -883,20 +883,37 @@ function grams(v) {
     : esc(v);
 }
 
+
 function table(headers, rows) {
-  const centeredRows = rows.replace(/<td\b([^>]*)>/gi, (match, attrs) => {
-    const styleMatch = attrs.match(/\sstyle=(["'])(.*?)\1/i);
+  const naamKolom = headers.findIndex(h =>
+    ['naam', 'koppel'].includes(String(h).toLowerCase())
+  );
 
-    if (styleMatch) {
-      const updatedAttrs = attrs.replace(
-        styleMatch[0],
-        ` style="${styleMatch[2]}; text-align: center !important;"`
-      );
-      return `<td${updatedAttrs}>`;
+  const centeredRows = rows.replace(
+    /<tr\b[^>]*>[\s\S]*?<\/tr>/gi,
+    rij => {
+      let celIndex = 0;
+
+      return rij.replace(/<td\b([^>]*)>/gi, (match, attrs) => {
+        const isNaam = celIndex === naamKolom;
+        celIndex++;
+
+        const uitlijning = isNaam ? 'left' : 'center';
+        const styleMatch = attrs.match(/\sstyle=(["'])(.*?)\1/i);
+
+        if (styleMatch) {
+          attrs = attrs.replace(
+            styleMatch[0],
+            ` style="${styleMatch[2]}; text-align: ${uitlijning} !important;"`
+          );
+        } else {
+          attrs += ` style="text-align: ${uitlijning} !important;"`;
+        }
+
+        return `<td${attrs}>`;
+      });
     }
-
-    return `<td${attrs} style="text-align: center !important;">`;
-  });
+  );
 
   return `<div class="table-wrap">
     <table>
@@ -909,6 +926,7 @@ function table(headers, rows) {
     </table>
   </div>`;
 }
+
 
 function render() {
   sessionStorage.setItem('hsv-view', view);
