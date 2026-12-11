@@ -96,8 +96,14 @@ try {
   console.error(error);
 }
 
-// Actuele gegevens tonen
-render();
+// Actuele gegevens tonen zonder het zoekveld te vernieuwen
+const zoekveld = document.querySelector('#q');
+
+if (view === 'deelnemers' && zoekveld) {
+  person(zoekveld.value);
+} else {
+  render();
+}
 
 requestAnimationFrame(() => {
   herstelNavigatie();
