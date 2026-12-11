@@ -934,6 +934,9 @@ function table(headers, rows) {
 
 function render() {
   sessionStorage.setItem('hsv-view', view);
+  if (view !== 'home' && history.state?.hsvView !== true) {
+  history.pushState({ hsvView: true }, '', location.href);
+}
 
   const el = document.querySelector('#content');
   
@@ -1001,15 +1004,15 @@ function render() {
       </section>
     `;
 toonRecenteWedstrijden();
-    // Navigatie van de zes starttegels
-    el.querySelectorAll('.dashboard-tile').forEach(button => {
-      button.addEventListener('click', () => {
-        view = button.dataset.view;
-        render();
-        herstelNavigatie();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
+// Navigatie van de zes starttegels
+el.querySelectorAll('.dashboard-tile').forEach(button => {
+  button.addEventListener('click', () => {
+    view = button.dataset.view;
+    render();
+    herstelNavigatie();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
 
   } else if (view === 'stand') {
     const rows = DATA.stand.map(x =>
@@ -1189,20 +1192,24 @@ const standRows = (DATA.naStand || []).map(x =>
     </div>`;
   }
 
-  if (view !== 'home') {
-    const homeButton = document.createElement('button');
-    homeButton.className = 'home-back-button';
-    homeButton.innerHTML = '<span class="home-icon">⌂</span> Terug naar overzicht';
+if (view !== 'home') {
+  const homeButton = document.createElement('button');
+  homeButton.className = 'home-back-button';
+  homeButton.innerHTML = '<span class="home-icon">⌂</span> Terug naar overzicht';
 
-    homeButton.addEventListener('click', () => {
+  homeButton.addEventListener('click', () => {
+    if (history.state?.hsvView === true) {
+      history.back();
+    } else {
       view = 'home';
       render();
       herstelNavigatie();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }
+  });
 
-    el.prepend(homeButton);
-  }
+  el.prepend(homeButton);
+}
 }
 
 
@@ -1510,3 +1517,11 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+window.addEventListener('popstate', () => {
+  if (view !== 'home') {
+    view = 'home';
+    render();
+    herstelNavigatie();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
