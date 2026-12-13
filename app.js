@@ -1189,7 +1189,7 @@ const standRows = (DATA.naStand || []).map(x =>
 
     (DATA.matches || []).forEach(m => {
       const r = (m.resultaten || []).find(x =>
-        x.naam.trim().toLowerCase() === zoekNaam
+        x.naam.trim().toLowerCase() === zoekNaam && x.aanwezig !== false
       );
 
       if (r) competitieResults.push({
@@ -1201,7 +1201,7 @@ const standRows = (DATA.naStand || []).map(x =>
 
     (DATA.naMatches || []).forEach(m => {
       const r = (m.resultaten || []).find(x =>
-        x.naam.trim().toLowerCase() === zoekNaam
+        x.naam.trim().toLowerCase() === zoekNaam && x.aanwezig !== false
       );
 
       if (r) naCompetitieResults.push({
