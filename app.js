@@ -681,16 +681,18 @@ async function laadWedstrijd(id, index) {
     .flat()
     .find(v => v.trim())?.trim() || `Wedstrijd ${index + 1}`;
 
-  const wedstrijdResultaten = regels
-    .slice(headerIndex + 1)
-    .filter(r => r[naamCol]?.trim())
-    .map(r => ({
-      nr: r[nrCol],
-      naam: r[naamCol].trim(),
-      loting: r[lotingCol] || '',
-      gewicht: gewicht(r[gewichtCol]),
-      uitslag: r[uitslagCol]?.trim() || '—'
-    }));
+const wedstrijdResultaten = regels
+  .slice(headerIndex + 1)
+  .filter(r => r[naamCol]?.trim())
+  .map(r => ({
+    nr: r[nrCol],
+    naam: r[naamCol].trim(),
+    loting: r[lotingCol] || '',
+    aanwezig: String(r[gewichtCol] ?? '').trim() !== '' &&
+      !/^(n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
+    gewicht: gewicht(r[gewichtCol]),
+    uitslag: r[uitslagCol]?.trim() || '—'
+  }));
 
   if (!DATA.matches) DATA.matches = [];
 
