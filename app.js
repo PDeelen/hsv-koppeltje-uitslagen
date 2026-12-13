@@ -1281,9 +1281,9 @@ function maakOnderdeel(titel, resultaten) {
         </div>
       </div>
 
-      <div class="profile-best">
-        <strong>★ Beste wedstrijd:</strong>
-        ${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}
+    <div class="profile-best">
+        <strong>★ Eindstand:</strong>
+        ${esc(positieTekst)}
       </div>
 
       <h4>Wedstrijdresultaten</h4>
