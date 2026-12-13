@@ -1424,12 +1424,19 @@ function person(q) {
   `).join('');
 
   box.querySelectorAll('.participant-link').forEach(button => {
-    button.addEventListener('click', () => {
-      window.hsvGekozenDeelnemer = button.dataset.name;
-      view = 'persoon';
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+button.addEventListener('click', () => {
+  window.hsvGekozenDeelnemer = button.dataset.name;
+
+  history.pushState(
+    { hsvView: true, hsvPage: 'persoon' },
+    '',
+    location.href
+  );
+
+  view = 'persoon';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
   });
 }
 
