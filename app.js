@@ -1268,7 +1268,9 @@ const standRows = (DATA.naStand || []).map(x =>
 if (view !== 'home') {
   const homeButton = document.createElement('button');
   homeButton.className = 'home-back-button';
-  homeButton.innerHTML = '<span class="home-icon">⌂</span> Terug naar overzicht';
+  homeButton.innerHTML = view === 'persoon'
+  ? '<span class="home-icon">⌂</span> Terug naar deelnemers'
+  : '<span class="home-icon">⌂</span> Terug naar overzicht';
 
   homeButton.addEventListener('click', () => {
     if (history.state?.hsvView === true) {
