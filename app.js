@@ -1281,9 +1281,11 @@ function maakOnderdeel(titel, resultaten) {
         </div>
       </div>
 
-    <div class="profile-best">
+      <div class="profile-best">
         <strong>★ Eindstand:</strong>
-        ${esc(positieTekst)}
+        <span style="color: ${deelnemer && leider && Number(deelnemer.plaats) === 1 ? '#198754' : '#dc3545'}; font-weight: 700;">
+          ${esc(positieTekst)}
+        </span>
       </div>
 
       <h4>Wedstrijdresultaten</h4>
