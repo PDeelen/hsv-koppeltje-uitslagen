@@ -1049,7 +1049,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
         rows
       )}
     </div>`;
-        el.querySelectorAll('.participant-link').forEach(button => {
+        el.querySelectorAll('.stand-naam-link').forEach(button => {
       button.addEventListener('click', () => {
         window.hsvGekozenDeelnemer = button.dataset.name;
 
@@ -1189,7 +1189,7 @@ const standRows = (DATA.naStand || []).map(x =>
         </details>`;
       }).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
     `;
-        el.querySelectorAll('.participant-link').forEach(button => {
+        el.querySelectorAll('.stand-naam-link').forEach(button => {
       button.addEventListener('click', () => {
         window.hsvGekozenDeelnemer = button.dataset.name;
 
