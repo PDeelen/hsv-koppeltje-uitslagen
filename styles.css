@@ -1164,9 +1164,9 @@ body:not(.home-view) #tabs {
   border: none !important;
   padding: 0 !important;
   margin: 0 !important;
-  font-weight: bold;
   color: #124f75;
   font: inherit;
+  font-weight: bold;
   cursor: pointer;
   appearance: none;
   box-shadow: none !important;
