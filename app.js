@@ -1023,7 +1023,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
         <td style="white-space:nowrap">
-  <button class="participant-link" data-name="${esc(x.naam)}">
+  <button class="stand-naam-link" data-name="${esc(x.naam)}"><button class="stand-naam-link" data-name="${esc(x.naam)}">
     ${esc(x.naam)}
   </button>
 </td>
@@ -1147,7 +1147,7 @@ const standRows = (DATA.naStand || []).map(x =>
   `<tr>
     <td class="rank">${esc(x.plaats)}</td>
     <td>
-  <button class="participant-link" data-name="${esc(x.naam)}">
+  <button class="stand-naam-link" data-name="${esc(x.naam)}">
     ${esc(x.naam)}
   </button>
 </td>
