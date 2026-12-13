@@ -1227,11 +1227,28 @@ function maakOnderdeel(titel, resultaten) {
     r => r.uitslag >= 1 && r.uitslag <= 3
   ).length;
 
-  const beste = resultaten.reduce(
-    (best, r) =>
-      Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
-    null
+  const eindstand = titel.startsWith('Na-')
+    ? DATA.naStand
+    : DATA.stand;
+
+  const deelnemer = (eindstand || []).find(
+    x => x.naam.trim().toLowerCase() ===
+      window.hsvGekozenDeelnemer.trim().toLowerCase()
   );
+
+  const leider = (eindstand || []).find(
+    x => Number(x.plaats) === 1
+  );
+
+  let positieTekst = 'Nog geen eindstand beschikbaar';
+
+  if (deelnemer && leider) {
+    const achterstand = Number(deelnemer.punten) - Number(leider.punten);
+
+    positieTekst = Number(deelnemer.plaats) === 1
+      ? 'Je staat aan de leiding!'
+      : `Je staat ${deelnemer.plaats}e – nog ${achterstand} punten achter de leider.`;
+  }
 
   const rows = resultaten.map(r => `
     <tr>
