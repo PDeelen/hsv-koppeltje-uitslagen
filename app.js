@@ -1310,8 +1310,8 @@ function maakOnderdeel(titel, resultaten) {
           <span>Overwinningen</span>
         </div>
         <div class="profile-stat">
-          <b>${podiumplaatsen}</b>
-          <span>Podiumplaatsen</span>
+          <b style="color:#198754">${esc(deelnemer?.prijzen ?? '—')}</b>
+          <span>Prijzengeld (€)</span>
         </div>
         <div class="profile-stat">
           <b>${grams(totaalGewicht)}</b>
