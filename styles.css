@@ -1158,3 +1158,17 @@ body:not(.home-view) #tabs {
     font-size: 20px;
   }
 }
+
+.stand-naam-link {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #124f75;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+  appearance: none;
+  box-shadow: none !important;
+}
