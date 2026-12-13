@@ -1180,15 +1180,15 @@ const standRows = (DATA.naStand || []).map(x =>
     const naam = window.hsvGekozenDeelnemer || '';
     const zoekNaam = naam.trim().toLowerCase();
 
-    const results = [];
+    const competitieResults = [];
+    const naCompetitieResults = [];
 
     (DATA.matches || []).forEach(m => {
       const r = (m.resultaten || []).find(x =>
         x.naam.trim().toLowerCase() === zoekNaam
       );
 
-      if (r) results.push({
-        onderdeel: 'Competitie',
+      if (r) competitieResults.push({
         titel: m.titel,
         gewicht: r.gewicht,
         uitslag: Number(r.uitslag)
@@ -1200,54 +1200,70 @@ const standRows = (DATA.naStand || []).map(x =>
         x.naam.trim().toLowerCase() === zoekNaam
       );
 
-      if (r) results.push({
-        onderdeel: 'Na-competitie',
+      if (r) naCompetitieResults.push({
         titel: m.titel,
         gewicht: r.gewicht,
         uitslag: Number(r.uitslag)
       });
     });
 
-    const totaalGewicht = results.reduce(
-      (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
-    );
+    function maakOnderdeel(titel, resultaten) {
+      if (!resultaten.length) return '';
 
-    const overwinningen = results.filter(r => r.uitslag === 1).length;
-    const podiumplaatsen = results.filter(r =>
-      r.uitslag >= 1 && r.uitslag <= 3
-    ).length;
+      const totaalGewicht = resultaten.reduce(
+        (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
+      );
 
-const rows = results.map(r => `
-  <tr class="${
-    r.uitslag === 1 ? 'plaats-1' :
-    r.uitslag === 2 ? 'plaats-2' :
-    r.uitslag === 3 ? 'plaats-3' : ''
-  }">
-    <td>${esc(r.onderdeel)}</td>
-    <td>${esc(r.titel)}</td>
-    <td class="num">${grams(r.gewicht)}</td>
-    <td class="num">${esc(r.uitslag)}</td>
-  </tr>
-`).join('');
+      const overwinningen = resultaten.filter(
+        r => r.uitslag === 1
+      ).length;
 
-    const beste = results.reduce(
-      (best, r) => Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
-      null
-    );
+      const podiumplaatsen = resultaten.filter(
+        r => r.uitslag >= 1 && r.uitslag <= 3
+      ).length;
+
+      const beste = resultaten.reduce(
+        (best, r) =>
+          Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
+        null
+      );
+
+      const rows = resultaten.map(r => `
+        <tr>
+          <td>${esc(r.titel)}</td>
+          <td class="num">${grams(r.gewicht)}</td>
+          <td class="num">${esc(r.uitslag)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="panel">
+          <h3>${titel}</h3>
+
+          <div class="dashboard-grid">
+            <div class="panel"><b>${resultaten.length}</b><br>Wedstrijden</div>
+            <div class="panel"><b>${overwinningen}</b><br>Overwinningen</div>
+            <div class="panel"><b>${podiumplaatsen}</b><br>Podiumplaatsen</div>
+            <div class="panel"><b>${grams(totaalGewicht)}</b><br>Totaalgewicht</div>
+          </div>
+
+          <h3>Beste wedstrijd</h3>
+          <p>${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}</p>
+
+          <h3>Wedstrijdresultaten</h3>
+          ${table(['Wedstrijd','Gewicht','Plaats'], rows)}
+        </div>
+      `;
+    }
 
     el.innerHTML = `
       <div class="panel">
         <h2>${esc(naam)}</h2>
-        <div class="dashboard-grid">
-          <div class="panel"><b>${results.length}</b><br>Wedstrijden</div>
-          <div class="panel"><b>${overwinningen}</b><br>Overwinningen</div>
-          <div class="panel"><b>${podiumplaatsen}</b><br>Podiumplaatsen</div>
-          <div class="panel"><b>${grams(totaalGewicht)}</b><br>Totaalgewicht</div>
-        </div>
-        <h3>Beste wedstrijd</h3>
-        <p>${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}</p>
-        <h3>Wedstrijdresultaten</h3>
-        ${table(['Onderdeel','Wedstrijd','Gewicht','Plaats'], rows)}
+        ${maakOnderdeel('Competitie 2027', competitieResults)}
+        ${maakOnderdeel('Na-competitie 2027', naCompetitieResults)}
+        ${!competitieResults.length && !naCompetitieResults.length
+          ? '<p class="empty">Nog geen wedstrijdresultaten gevonden.</p>'
+          : ''}
       </div>
     `;
 
