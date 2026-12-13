@@ -1073,3 +1073,17 @@ body:not(.home-view) #tabs {
   text-align: left !important;
 }
 
+/* Knop persoonlijke resultaten */
+.participant-link {
+  background-color: #124f75;
+  color: #ffffff;
+  border: none;
+}
+
+.participant-link span {
+  color: #ffffff;
+}
+
+.participant-link:hover {
+  background-color: #0d3d5b;
+}
