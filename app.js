@@ -1311,7 +1311,7 @@ function maakOnderdeel(titel, resultaten) {
         </div>
         <div class="profile-stat">
           <b style="color:#198754">${esc(deelnemer?.prijzen ?? '—')}</b>
-          <span>Prijzengeld (€)</span>
+          <span>Prijzengeld</span>
         </div>
         <div class="profile-stat">
           <b>${grams(totaalGewicht)}</b>
