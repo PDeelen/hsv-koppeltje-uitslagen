@@ -1207,54 +1207,70 @@ const standRows = (DATA.naStand || []).map(x =>
       });
     });
 
-    function maakOnderdeel(titel, resultaten) {
-      if (!resultaten.length) return '';
 
-      const totaalGewicht = resultaten.reduce(
-        (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
-      );
+function maakOnderdeel(titel, resultaten) {
+  if (!resultaten.length) return '';
 
-      const overwinningen = resultaten.filter(
-        r => r.uitslag === 1
-      ).length;
+  const totaalGewicht = resultaten.reduce(
+    (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
+  );
 
-      const podiumplaatsen = resultaten.filter(
-        r => r.uitslag >= 1 && r.uitslag <= 3
-      ).length;
+  const overwinningen = resultaten.filter(
+    r => r.uitslag === 1
+  ).length;
 
-      const beste = resultaten.reduce(
-        (best, r) =>
-          Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
-        null
-      );
+  const podiumplaatsen = resultaten.filter(
+    r => r.uitslag >= 1 && r.uitslag <= 3
+  ).length;
 
-      const rows = resultaten.map(r => `
-        <tr>
-          <td>${esc(r.titel)}</td>
-          <td class="num">${grams(r.gewicht)}</td>
-          <td class="num">${esc(r.uitslag)}</td>
-        </tr>
-      `).join('');
+  const beste = resultaten.reduce(
+    (best, r) =>
+      Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
+    null
+  );
 
-      return `
-        <div class="panel">
-          <h3>${titel}</h3>
+  const rows = resultaten.map(r => `
+    <tr>
+      <td>${esc(r.titel)}</td>
+      <td class="num">${grams(r.gewicht)}</td>
+      <td class="num">${esc(r.uitslag)}</td>
+    </tr>
+  `).join('');
 
-          <div class="dashboard-grid">
-            <div class="panel"><b>${resultaten.length}</b><br>Wedstrijden</div>
-            <div class="panel"><b>${overwinningen}</b><br>Overwinningen</div>
-            <div class="panel"><b>${podiumplaatsen}</b><br>Podiumplaatsen</div>
-            <div class="panel"><b>${grams(totaalGewicht)}</b><br>Totaalgewicht</div>
-          </div>
+  return `
+    <div class="profile-section">
+      <h3 class="profile-section-title">${titel}</h3>
 
-          <h3>Beste wedstrijd</h3>
-          <p>${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}</p>
-
-          <h3>Wedstrijdresultaten</h3>
-          ${table(['Wedstrijd','Gewicht','Plaats'], rows)}
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <b>${resultaten.length}</b>
+          <span>Wedstrijden</span>
         </div>
-      `;
-    }
+        <div class="profile-stat">
+          <b>${overwinningen}</b>
+          <span>Overwinningen</span>
+        </div>
+        <div class="profile-stat">
+          <b>${podiumplaatsen}</b>
+          <span>Podiumplaatsen</span>
+        </div>
+        <div class="profile-stat">
+          <b>${grams(totaalGewicht)}</b>
+          <span>Totaalgewicht</span>
+        </div>
+      </div>
+
+      <div class="profile-best">
+        <strong>★ Beste wedstrijd:</strong>
+        ${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}
+      </div>
+
+      <h4>Wedstrijdresultaten</h4>
+      ${table(['Wedstrijd','Gewicht','Plaats'], rows)}
+    </div>
+  `;
+}
+
 
     el.innerHTML = `
       <div class="panel">
