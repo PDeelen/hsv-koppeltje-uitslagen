@@ -1022,7 +1022,11 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
     const rows = DATA.stand.map(x =>
       `<tr>
         <td class="rank">${esc(x.plaats)}</td>
-        <td style="white-space:nowrap"><b>${esc(x.naam)}</b></td>
+        <td style="white-space:nowrap">
+  <button class="participant-link" data-name="${esc(x.naam)}">
+    ${esc(x.naam)}
+  </button>
+</td>
         <td class="num">${esc(x.punten)}</td>
         <td style="text-align:center;color:#16803c;font-weight:bold">
           ${esc(x.prijzen ?? '—')}
@@ -1045,6 +1049,21 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
         rows
       )}
     </div>`;
+        el.querySelectorAll('.participant-link').forEach(button => {
+      button.addEventListener('click', () => {
+        window.hsvGekozenDeelnemer = button.dataset.name;
+
+        history.pushState(
+          { hsvView: true, hsvPage: 'persoon' },
+          '',
+          location.href
+        );
+
+        view = 'persoon';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
 
   } else if (view === 'wedstrijden') {
     el.innerHTML = (DATA.matches || []).map(m =>
@@ -1127,7 +1146,11 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
 const standRows = (DATA.naStand || []).map(x =>
   `<tr>
     <td class="rank">${esc(x.plaats)}</td>
-    <td><b>${esc(x.naam)}</b></td>
+    <td>
+  <button class="participant-link" data-name="${esc(x.naam)}">
+    ${esc(x.naam)}
+  </button>
+</td>
     <td class="num">${esc(x.punten)}</td>
     <td style="text-align:center;color:#16803c;font-weight:bold">
       ${esc(x.prijzen)}
@@ -1166,6 +1189,21 @@ const standRows = (DATA.naStand || []).map(x =>
         </details>`;
       }).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
     `;
+        el.querySelectorAll('.participant-link').forEach(button => {
+      button.addEventListener('click', () => {
+        window.hsvGekozenDeelnemer = button.dataset.name;
+
+        history.pushState(
+          { hsvView: true, hsvPage: 'persoon' },
+          '',
+          location.href
+        );
+
+        view = 'persoon';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
 
 } else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
