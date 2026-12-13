@@ -1162,7 +1162,8 @@ const standRows = (DATA.naStand || []).map(x =>
         </details>`;
       }).join('') || '<p class="empty">Geen na-competitie-uitslagen beschikbaar.</p>'}
     `;
-  } else if (view === 'deelnemers') {
+
+} else if (view === 'deelnemers') {
     el.innerHTML = `<div class="panel">
       <h2>Zoek een deelnemer</h2>
       <input class="search" id="q" placeholder="Typ een naam…">
@@ -1175,8 +1176,80 @@ const standRows = (DATA.naStand || []).map(x =>
 
     person('');
 
+  } else if (view === 'persoon') {
+    const naam = window.hsvGekozenDeelnemer || '';
+    const zoekNaam = naam.trim().toLowerCase();
+
+    const results = [];
+
+    (DATA.matches || []).forEach(m => {
+      const r = (m.resultaten || []).find(x =>
+        x.naam.trim().toLowerCase() === zoekNaam
+      );
+
+      if (r) results.push({
+        onderdeel: 'Competitie',
+        titel: m.titel,
+        gewicht: r.gewicht,
+        uitslag: Number(r.uitslag)
+      });
+    });
+
+    (DATA.naMatches || []).forEach(m => {
+      const r = (m.resultaten || []).find(x =>
+        x.naam.trim().toLowerCase() === zoekNaam
+      );
+
+      if (r) results.push({
+        onderdeel: 'Na-competitie',
+        titel: m.titel,
+        gewicht: r.gewicht,
+        uitslag: Number(r.uitslag)
+      });
+    });
+
+    const totaalGewicht = results.reduce(
+      (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
+    );
+
+    const overwinningen = results.filter(r => r.uitslag === 1).length;
+    const podiumplaatsen = results.filter(r =>
+      r.uitslag >= 1 && r.uitslag <= 3
+    ).length;
+
+    const rows = results.map(r => `
+      <tr>
+        <td>${esc(r.onderdeel)}</td>
+        <td>${esc(r.titel)}</td>
+        <td class="num">${grams(r.gewicht)}</td>
+        <td class="num">${esc(r.uitslag)}</td>
+      </tr>
+    `).join('');
+
+    const beste = results.reduce(
+      (best, r) => Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
+      null
+    );
+
+    el.innerHTML = `
+      <div class="panel">
+        <h2>${esc(naam)}</h2>
+        <div class="dashboard-grid">
+          <div class="panel"><b>${results.length}</b><br>Wedstrijden</div>
+          <div class="panel"><b>${overwinningen}</b><br>Overwinningen</div>
+          <div class="panel"><b>${podiumplaatsen}</b><br>Podiumplaatsen</div>
+          <div class="panel"><b>${grams(totaalGewicht)}</b><br>Totaalgewicht</div>
+        </div>
+        <h3>Beste wedstrijd</h3>
+        <p>${beste ? `${esc(beste.titel)} – ${grams(beste.gewicht)}` : 'Nog geen resultaten'}</p>
+        <h3>Wedstrijdresultaten</h3>
+        ${table(['Onderdeel','Wedstrijd','Gewicht','Plaats'], rows)}
+      </div>
+    `;
+
   } else {
     const rows = (DATA.grootsteVis || []).map(x =>
+
       `<tr>
         <td class="rank">${esc(x.nr)}</td>
         <td><b>${esc(x.naam)}</b></td>
@@ -1313,11 +1386,12 @@ function toonRecenteWedstrijden() {
 
   
 
+
 function person(q) {
   const box = document.querySelector('#person');
   if (!box) return;
 
-  // Namen verzamelen uit alle wedstrijdonderdelen
+  // Namen verzamelen uit competitie en na-competitie
   const alleNamen = new Set(DATA.deelnemers || []);
 
   (DATA.matches || []).forEach(m =>
@@ -1328,163 +1402,37 @@ function person(q) {
     (m.resultaten || []).forEach(r => alleNamen.add(r.naam))
   );
 
-  (DATA.zondag || []).forEach(m => {
-    if (!m) return;
-
-    (m.resultaten || []).forEach(r => alleNamen.add(r.naam));
-
-    (m.koppels || []).forEach(k => {
-      if (k.naam1) alleNamen.add(k.naam1);
-      if (k.naam2) alleNamen.add(k.naam2);
-    });
-  });
-
   if (!q.trim()) {
     box.innerHTML =
       '<p class="muted">Zoek op naam om de persoonlijke uitslagen te bekijken.</p>';
     return;
   }
 
-  const names = [...alleNamen].filter(n =>
-    String(n).toLowerCase().includes(q.trim().toLowerCase())
-  );
+  const names = [...alleNamen]
+    .filter(n => n && String(n).toLowerCase().includes(q.trim().toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, 'nl'));
 
   if (!names.length) {
     box.innerHTML = '<p class="empty">Geen deelnemer gevonden.</p>';
     return;
   }
 
-  box.innerHTML = names.map(n => {
-    const zoekNaam = n.trim().toLowerCase();
+  box.innerHTML = names.map(n => `
+    <button class="participant-link" data-name="${esc(n)}">
+      ${esc(n)} <span>Bekijk persoonlijke resultaten →</span>
+    </button>
+  `).join('');
 
-    const standing = (DATA.stand || []).find(x =>
-      x.naam.trim().toLowerCase() === zoekNaam
-    );
-
-    const naStanding = (DATA.naStand || []).find(x =>
-      x.naam.trim().toLowerCase() === zoekNaam
-    );
-
-    const results = [];
-
-    // Gewone competitie
-    (DATA.matches || []).forEach(m => {
-      const r = (m.resultaten || []).find(x =>
-        x.naam.trim().toLowerCase() === zoekNaam
-      );
-
-      if (r) {
-        results.push({
-          onderdeel: 'Competitie',
-          titel: m.titel,
-          datum: m.datum || '',
-          datumISO: m.datumISO || '',
-          gewicht: r.gewicht,
-          uitslag: r.uitslag || '—'
-        });
-      }
+  box.querySelectorAll('.participant-link').forEach(button => {
+    button.addEventListener('click', () => {
+      window.hsvGekozenDeelnemer = button.dataset.name;
+      view = 'persoon';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-
-    // Na-competitie
-    (DATA.naMatches || []).forEach(m => {
-      const r = (m.resultaten || []).find(x =>
-        x.naam.trim().toLowerCase() === zoekNaam
-      );
-
-      if (r) {
-        results.push({
-          onderdeel: 'Na-competitie',
-          titel: m.titel,
-          datum: m.datum || '',
-          datumISO: m.datumISO || '',
-          gewicht: r.gewicht,
-          uitslag: r.uitslag || '—'
-        });
-      }
-    });
-
-    // Zondagwedstrijden
-    (DATA.zondag || []).forEach(m => {
-      if (!m) return;
-
-      if (m.koppels) {
-        m.koppels.forEach(k => {
-          const isDeelnemer =
-            k.naam1.trim().toLowerCase() === zoekNaam ||
-            k.naam2.trim().toLowerCase() === zoekNaam;
-
-          if (isDeelnemer) {
-            results.push({
-              onderdeel: 'Zondag (koppel)',
-              titel: m.titel,
-              datum: m.datum || '',
-              datumISO: m.datumISO || '',
-              gewicht: k.totaal,
-              uitslag: k.plaats || '—'
-            });
-          }
-        });
-      } else {
-        const r = (m.resultaten || []).find(x =>
-          x.naam.trim().toLowerCase() === zoekNaam
-        );
-
-        if (r) {
-          results.push({
-            onderdeel: 'Zondag',
-            titel: m.titel,
-            datum: m.datum || '',
-            datumISO: m.datumISO || '',
-            gewicht: r.gewicht,
-            uitslag: r.plaats || '—'
-          });
-        }
-      }
-    });
-
-    results.sort((a, b) =>
-      b.datumISO.localeCompare(a.datumISO)
-    );
-
-    const summary = `
-      ${standing ? `
-        <p><b>Eindstand competitie:</b>
-        plaats ${esc(standing.plaats)} ·
-        ${esc(standing.punten)} punten ·
-        ${grams(standing.totaalGewicht)}</p>
-      ` : ''}
-
-      ${naStanding ? `
-        <p><b>Eindstand na-competitie:</b>
-        plaats ${esc(naStanding.plaats)} ·
-        ${esc(naStanding.punten)} punten ·
-        ${grams(naStanding.gewicht)}</p>
-      ` : ''}
-    `;
-
-    const resultRows = results.map(r =>
-      `<tr>
-        <td>${esc(r.onderdeel)}</td>
-        <td>${esc(r.titel)}</td>
-        <td>${esc(r.datum)}</td>
-        <td class="num">${grams(r.gewicht)}</td>
-        <td>${esc(r.uitslag)}</td>
-      </tr>`
-    ).join('');
-
-    return `
-      <div class="panel">
-        <h2>${esc(n)}</h2>
-        ${summary}
-        <p><b>Aantal wedstrijdresultaten:</b> ${results.length}</p>
-        ${table(
-          ['Onderdeel','Wedstrijd','Datum','Gewicht','Plaats / uitslag'],
-          resultRows
-        )}
-      </div>
-    `;
-  }).join('');
+  });
 }
+
 
 
 
