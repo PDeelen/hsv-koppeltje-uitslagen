@@ -1217,14 +1217,18 @@ const standRows = (DATA.naStand || []).map(x =>
       r.uitslag >= 1 && r.uitslag <= 3
     ).length;
 
-    const rows = results.map(r => `
-      <tr>
-        <td>${esc(r.onderdeel)}</td>
-        <td>${esc(r.titel)}</td>
-        <td class="num">${grams(r.gewicht)}</td>
-        <td class="num">${esc(r.uitslag)}</td>
-      </tr>
-    `).join('');
+const rows = results.map(r => `
+  <tr class="${
+    r.uitslag === 1 ? 'plaats-1' :
+    r.uitslag === 2 ? 'plaats-2' :
+    r.uitslag === 3 ? 'plaats-3' : ''
+  }">
+    <td>${esc(r.onderdeel)}</td>
+    <td>${esc(r.titel)}</td>
+    <td class="num">${grams(r.gewicht)}</td>
+    <td class="num">${esc(r.uitslag)}</td>
+  </tr>
+`).join('');
 
     const beste = results.reduce(
       (best, r) => Number(r.gewicht) > Number(best?.gewicht || 0) ? r : best,
