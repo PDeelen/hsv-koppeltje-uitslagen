@@ -1475,10 +1475,13 @@ if ('serviceWorker' in navigator) {
 }
 
 window.addEventListener('popstate', () => {
-  if (view !== 'home') {
+  if (view === 'persoon') {
+    view = 'deelnemers';
+  } else if (view !== 'home') {
     view = 'home';
-    render();
-    herstelNavigatie();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  render();
+  herstelNavigatie();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
