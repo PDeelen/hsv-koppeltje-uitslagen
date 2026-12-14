@@ -328,13 +328,19 @@ async function laadNaWedstrijd(id, index) {
 const wedstrijdResultaten = regels
   .slice(headerIndex + 1)
   .filter(r => r[naamCol]?.trim())
-  .map(r => ({
-    nr: r[nrCol] || '',
-    naam: r[naamCol].trim(),
-    aanwezig: !/^(|n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
-    gewicht: gewicht(r[gewichtCol]),
-    uitslag: r[uitslagCol]?.trim() || '—'
-  }));
+  .map(r => {
+    const bronGewicht = String(r[gewichtCol] ?? '').trim();
+
+    return {
+      nr: r[nrCol] || '',
+      naam: r[naamCol].trim(),
+      aanwezig: bronGewicht !== '' && !/^(n|na)$/i.test(bronGewicht),
+      nietDeelgenomen: /^(n|na)$/i.test(bronGewicht),
+      gewichtBron: bronGewicht,
+      gewicht: gewicht(r[gewichtCol]),
+      uitslag: r[uitslagCol]?.trim() || '—'
+    };
+  });
 
   return {
     titel,
