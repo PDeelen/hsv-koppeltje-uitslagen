@@ -962,7 +962,7 @@ function render() {
             <span class="tile-icon">
   <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" /></svg>
 </span>
-            <strong>Eindstand</strong>
+            <strong>Eindstand Competitie</strong>
             <small>Bekijk het klassement</small>
           </button>
 
