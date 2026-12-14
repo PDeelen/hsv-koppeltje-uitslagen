@@ -1047,7 +1047,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
 
     el.innerHTML = `<div class="panel">
       <h2>Eindstand competitie ${JAAR}</h2>
-      <p class="muted">Actuele stand.</p>
+      <p class="muted">Actuele (tussen) stand.</p>
       ${table(
         ['Plaats','Naam','Punten','Prijzen','AF1','AF2','Totaalgewicht'],
         rows
