@@ -1172,11 +1172,12 @@ const standRows = (DATA.naStand || []).map(x =>
       </div>
 
       ${wedstrijden.map(wedstrijd => {
-        const rows = wedstrijd.resultaten.map(r =>
+        const rows = wedstrijd.resultaten
+  .map(r =>
           `<tr>
             <td>${esc(r.nr)}</td>
             <td><b>${esc(r.naam)}</b></td>
-            <td class="num">${grams(r.gewicht)}</td>
+            <td class="num">${r.aanwezig === false ? 'Na' : grams(r.gewicht)}</td>
             <td>${esc(r.uitslag)}</td>
           </tr>`
         ).join('');
