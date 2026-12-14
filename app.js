@@ -1117,7 +1117,9 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
         </details>`;
       }
 
-      rows = m.resultaten.map(x =>
+      rows = m.resultaten
+  .filter(x => x.aanwezig !== false)
+  .map(x =>
         `<tr>
           <td>${esc(x.aantal)}</td>
           <td><b>${esc(x.naam)}</b></td>
