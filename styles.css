@@ -1171,3 +1171,12 @@ body:not(.home-view) #tabs {
   appearance: none;
   box-shadow: none !important;
 }
+
+/* Responsive zijmarges voor alle schermformaten */
+main {
+  width: 100%;
+}
+
+#content {
+  padding: clamp(16px, 2.5vw, 28px);
+}
