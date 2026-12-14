@@ -1184,7 +1184,7 @@ const rows = wedstrijd.resultaten
           `<tr>
             <td>${esc(r.nr)}</td>
             <td><b>${esc(r.naam)}</b></td>
-            <td class="num">${r.aanwezig === false ? 'Na' : grams(r.gewicht)}</td>
+            <td class="num">${r.nietDeelgenomen ? 'Na' : grams(r.gewicht)}</td>
             <td>${esc(r.uitslag)}</td>
           </tr>`
         ).join('');
