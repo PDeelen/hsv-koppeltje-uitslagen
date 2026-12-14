@@ -1190,7 +1190,10 @@ const rows = wedstrijd.resultaten
         ).join('');
 
         return `<details class="panel">
-          <summary><b>${esc(wedstrijd.titel)}</b></summary>
+          <summary>
+  <b>${esc(wedstrijd.titel)}</b>
+  <span class="muted"> · ${wedstrijd.resultaten.filter(r => r.aanwezig).length} deelnemers</span>
+</summary>
           <div style="margin-top:12px">
             ${table(['Nr.','Naam','Gewicht','Uitslag'], rows)}
           </div>
