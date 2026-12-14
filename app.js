@@ -1070,7 +1070,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
       `<details class="panel">
         <summary>
           <b>${esc(m.titel)}</b>
-          <span class="muted"> · ${m.resultaten.length} deelnemers</span>
+          <span class="muted"> · ${m.resultaten.filter(x => x.aanwezig !== false).length} deelnemers</span>
         </summary>
         <div style="margin-top:12px">
           ${table(
