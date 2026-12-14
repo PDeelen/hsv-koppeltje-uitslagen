@@ -1172,7 +1172,8 @@ const standRows = (DATA.naStand || []).map(x =>
       </div>
 
       ${wedstrijden.map(wedstrijd => {
-        const rows = wedstrijd.resultaten
+const rows = wedstrijd.resultaten
+  .filter(r => String(r.gewichtBron ?? '').trim() !== '')
   .map(r =>
           `<tr>
             <td>${esc(r.nr)}</td>
