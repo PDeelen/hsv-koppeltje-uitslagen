@@ -331,8 +331,7 @@ const wedstrijdResultaten = regels
   .map(r => ({
     nr: r[nrCol] || '',
     naam: r[naamCol].trim(),
-    aanwezig: String(r[gewichtCol] ?? '').trim() !== '' &&
-      !/^(n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
+    aanwezig: !/^(|n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
     gewicht: gewicht(r[gewichtCol]),
     uitslag: r[uitslagCol]?.trim() || '—'
   }));
@@ -688,8 +687,7 @@ const wedstrijdResultaten = regels
     nr: r[nrCol],
     naam: r[naamCol].trim(),
     loting: r[lotingCol] || '',
-    aanwezig: String(r[gewichtCol] ?? '').trim() !== '' &&
-      !/^(n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
+    aanwezig: !/^(|n|na)$/i.test(String(r[gewichtCol] ?? '').trim()),
     gewicht: gewicht(r[gewichtCol]),
     uitslag: r[uitslagCol]?.trim() || '—'
   }));
