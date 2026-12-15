@@ -1396,9 +1396,18 @@ function maakZondagOnderdeel(resultaten) {
   const overwinningen = resultaten.filter(
     r => Number(r.uitslag) === 1
   ).length;
-  const podiumplaatsen = resultaten.filter(
-  r => Number(r.uitslag) >= 1 && Number(r.uitslag) <= 3
-).length;
+const prijzengeld = resultaten.reduce((totaal, r) => {
+  const plaats = Number(r.uitslag);
+
+  const bedragen = {
+    1: 40,
+    2: 30,
+    3: 20,
+    4: 10
+  };
+
+  return totaal + (bedragen[plaats] || 0);
+}, 0);
 
   const rows = resultaten.map(r => `
     <tr>
@@ -1422,9 +1431,15 @@ function maakZondagOnderdeel(resultaten) {
           <b>${overwinningen}</b>
           <span>Overwinningen</span>
         </div>
-        <div class="profile-stat">
-  <b>${podiumplaatsen}</b>
-  <span>Podiumplekken</span>
+<div class="profile-stat">
+  <b style="color:#198754">
+    ${prijzengeld.toLocaleString('nl-NL', {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0
+    })}
+  </b>
+  <span>Prijzengeld</span>
 </div>
         <div class="profile-stat">
           <b>${grams(totaalGewicht)}</b>
