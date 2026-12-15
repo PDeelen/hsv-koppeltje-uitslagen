@@ -1096,13 +1096,12 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
     el.innerHTML = (DATA.zondag || []).filter(Boolean).map(m => {
       let rows;
 
- if (m.koppels) {
+if (m.koppels) {
   rows = m.koppels.map(x =>
     `<tr>
       <td>${esc(x.plaats)}</td>
-      <td><b>${esc(x.naam1)}</b></td>
+      <td><b>${esc(x.naam1)} / ${esc(x.naam2)}</b></td>
       <td>${grams(x.gewicht1)}</td>
-      <td><b>${esc(x.naam2)}</b></td>
       <td>${grams(x.gewicht2)}</td>
       <td><b>${grams(x.totaal)}</b></td>
     </tr>`
@@ -1115,7 +1114,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
     </summary>
     <div style="margin-top:12px">
       ${table(
-        ['Plaats','Visser 1','Gewicht visser 1','Visser 2','Gewicht visser 2','Totaal'],
+        ['Plaats','Koppel','Gewicht visser 1','Gewicht visser 2','Totaal'],
         rows
       )}
     </div>
