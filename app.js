@@ -1396,6 +1396,9 @@ function maakZondagOnderdeel(resultaten) {
   const overwinningen = resultaten.filter(
     r => Number(r.uitslag) === 1
   ).length;
+  const podiumplaatsen = resultaten.filter(
+  r => Number(r.uitslag) >= 1 && Number(r.uitslag) <= 3
+).length;
 
   const rows = resultaten.map(r => `
     <tr>
@@ -1419,6 +1422,10 @@ function maakZondagOnderdeel(resultaten) {
           <b>${overwinningen}</b>
           <span>Overwinningen</span>
         </div>
+        <div class="profile-stat">
+  <b>${podiumplaatsen}</b>
+  <span>Podiumplekken</span>
+</div>
         <div class="profile-stat">
           <b>${grams(totaalGewicht)}</b>
           <span>Persoonlijk gewicht</span>
