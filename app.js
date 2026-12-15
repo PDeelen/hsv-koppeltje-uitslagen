@@ -1259,6 +1259,49 @@ const rows = wedstrijd.resultaten
         uitslag: Number(r.uitslag)
       });
     });
+    const zondagResults = [];
+
+(DATA.zondag || []).filter(Boolean).forEach(m => {
+  if (m.koppels) {
+    m.koppels.forEach(k => {
+      const naam1 = String(k.naam1 || '').trim();
+      const naam2 = String(k.naam2 || '').trim();
+
+      if (naam1.toLowerCase() === zoekNaam) {
+        zondagResults.push({
+          titel: m.titel,
+          gewicht: k.gewicht1,
+          uitslag: k.plaats,
+          koppelgenoot: naam2,
+          totaal: k.totaal
+        });
+      } else if (naam2.toLowerCase() === zoekNaam) {
+        zondagResults.push({
+          titel: m.titel,
+          gewicht: k.gewicht2,
+          uitslag: k.plaats,
+          koppelgenoot: naam1,
+          totaal: k.totaal
+        });
+      }
+    });
+  } else {
+    (m.resultaten || []).forEach(r => {
+      if (
+        String(r.naam || '').trim().toLowerCase() === zoekNaam &&
+        r.aanwezig !== false
+      ) {
+        zondagResults.push({
+          titel: m.titel,
+          gewicht: r.gewicht,
+          uitslag: r.plaats,
+          koppelgenoot: '',
+          totaal: r.gewicht
+        });
+      }
+    });
+  }
+});
 
 
 function maakOnderdeel(titel, resultaten) {
@@ -1343,17 +1386,61 @@ function maakOnderdeel(titel, resultaten) {
   `;
 }
 
+function maakZondagOnderdeel(resultaten) {
+  if (!resultaten.length) return '';
 
-    el.innerHTML = `
-      <div class="panel">
-        <h2>${esc(naam)}</h2>
-        ${maakOnderdeel('Competitie 2027', competitieResults)}
-        ${maakOnderdeel('Na-competitie 2027', naCompetitieResults)}
-        ${!competitieResults.length && !naCompetitieResults.length
-          ? '<p class="empty">Nog geen wedstrijdresultaten gevonden.</p>'
-          : ''}
+  const totaalGewicht = resultaten.reduce(
+    (totaal, r) => totaal + (Number(r.gewicht) || 0), 0
+  );
+
+  const overwinningen = resultaten.filter(
+    r => Number(r.uitslag) === 1
+  ).length;
+
+  const rows = resultaten.map(r => `
+    <tr>
+      <td>${esc(r.titel)}</td>
+      <td>${esc(r.koppelgenoot || '—')}</td>
+      <td class="num">${grams(r.gewicht)}</td>
+      <td class="num">${esc(r.uitslag || '—')}</td>
+      <td class="num">${r.koppelgenoot ? grams(r.totaal) : '—'}</td>
+    </tr>
+  `).join('');
+
+  return `
+    <div class="profile-section">
+      <h3 class="profile-section-title">Zondagwedstrijden</h3>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <b>${resultaten.length}</b>
+          <span>Wedstrijden</span>
+        </div>
+        <div class="profile-stat">
+          <b>${overwinningen}</b>
+          <span>Overwinningen</span>
+        </div>
+        <div class="profile-stat">
+          <b>${grams(totaalGewicht)}</b>
+          <span>Persoonlijk gewicht</span>
+        </div>
       </div>
-    `;
+      <h4>Wedstrijdresultaten</h4>
+      ${table(['Wedstrijd','Koppelgenoot','Eigen gewicht','Plaats','Koppeltotaal'], rows)}
+    </div>
+  `;
+}
+    
+el.innerHTML = `
+  <div class="panel">
+    <h2>${esc(naam)}</h2>
+    ${maakOnderdeel('Competitie 2027', competitieResults)}
+    ${maakOnderdeel('Na-competitie 2027', naCompetitieResults)}
+    ${maakZondagOnderdeel(zondagResults)}
+    ${!competitieResults.length && !naCompetitieResults.length && !zondagResults.length
+      ? '<p class="empty">Nog geen wedstrijdresultaten gevonden.</p>'
+      : ''}
+  </div>
+`;
 
   } else {
     const rows = (DATA.grootsteVis || []).map(x =>
@@ -1511,6 +1598,21 @@ function person(q) {
   (DATA.naMatches || []).forEach(m =>
     (m.resultaten || []).forEach(r => alleNamen.add(r.naam))
   );
+  // Namen verzamelen uit zondagwedstrijden
+(DATA.zondag || []).forEach(m => {
+  if (m.koppels) {
+    m.koppels.forEach(k => {
+      if (k.naam1) alleNamen.add(k.naam1);
+      if (k.naam2) alleNamen.add(k.naam2);
+    });
+  } else {
+    (m.resultaten || []).forEach(r => {
+      if (r.naam && r.aanwezig !== false) {
+        alleNamen.add(r.naam);
+      }
+    });
+  }
+});
 
   if (!q.trim()) {
     box.innerHTML =
