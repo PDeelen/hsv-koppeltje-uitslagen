@@ -1083,7 +1083,7 @@ el.querySelectorAll('.dashboard-tile').forEach(button => {
               `<tr>
                 <td>${esc(x.nr)}</td>
                 <td>${esc(x.naam)}</td>
-                <td class="num">${grams(x.gewicht)}</td>
+                <td class="num">${x.aanwezig ? grams(x.gewicht) : 'Na'}</td>
                 <td class="num">${esc(x.uitslag)}</td>
               </tr>`
             ).join('')
