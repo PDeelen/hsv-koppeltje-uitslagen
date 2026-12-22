@@ -101,13 +101,17 @@ body {
   margin-bottom: 24px;
 }
 
-.clublogo {
-  width: 85px;
-  height: 85px;
-  object-fit: contain;
+.header img.clublogo {
+  width: 85px !important;
+  height: 85px !important;
+  max-width: 85px !important;
+  max-height: 85px !important;
+  object-fit: contain !important;
+  flex: 0 0 85px;
   background: white;
   border-radius: 10px;
   padding: 5px;
+  box-sizing: border-box;
 }
 
 .header h1 {
