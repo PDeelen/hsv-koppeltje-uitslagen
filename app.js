@@ -1676,7 +1676,113 @@ button.addEventListener('click', () => {
 
 
 
+// ========================================
+// MELDINGEN HSV 'T KOPPELTJE
+// ========================================
 
+function toonWedstrijdMeldingen() {
+  if (!DATA || DATA.meldingenActief !== true) return;
+
+  const vandaag = new Date();
+  vandaag.setHours(0, 0, 0, 0);
+
+  const gelezen = JSON.parse(
+    localStorage.getItem('hsv-meldingen-gelezen') || '[]'
+  );
+
+  const meldingen = (DATA.meldingen || []).filter(m => {
+    if (!m.actief || !m.id || !m.datum) return false;
+
+    const datum = new Date(m.datum + 'T00:00:00');
+
+    return !isNaN(datum) &&
+      datum >= vandaag &&
+      !gelezen.includes(m.id);
+  });
+
+  if (!meldingen.length) return;
+
+  const overlay = document.createElement('div');
+
+  overlay.id = 'hsv-meldingen-popup';
+
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  `;
+
+  overlay.innerHTML = `
+    <div style="
+      background: white;
+      color: #202d3c;
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 24px;
+      box-sizing: border-box;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    ">
+      <h2 style="margin-top:0;color:#124f75">
+        Wedstrijdmededelingen
+      </h2>
+
+      ${meldingen.map(m => `
+        <div style="
+          border-bottom: 1px solid #d0e4f5;
+          padding: 12px 0;
+        ">
+          <h3 style="margin:0 0 8px">
+            ${esc(m.titel)}
+          </h3>
+          <p style="margin:0;line-height:1.5">
+            ${esc(m.bericht)}
+          </p>
+        </div>
+      `).join('')}
+
+      <button id="hsv-meldingen-gelezen" style="
+        width:100%;
+        margin-top:20px;
+        padding:14px;
+        border:0;
+        border-radius:8px;
+        background:#124f75;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+      ">
+        Gelezen
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.querySelector('#hsv-meldingen-gelezen')
+    .addEventListener('click', () => {
+
+      const nieuweGelezen = [
+        ...gelezen,
+        ...meldingen.map(m => m.id)
+      ];
+
+      localStorage.setItem(
+        'hsv-meldingen-gelezen',
+        JSON.stringify([...new Set(nieuweGelezen)])
+      );
+
+      overlay.remove();
+    });
+}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
