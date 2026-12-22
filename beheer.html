@@ -83,6 +83,78 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
 small { color: #536875; }
+  /* HSV 't Koppeltje huisstijl */
+body {
+  background: #f2f6f9;
+  color: #263746;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #124f75;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.clublogo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  color: white;
+}
+
+.header h2 {
+  margin: 0;
+  color: #d0e4f5;
+  font-size: 18px;
+}
+
+button {
+  background: #124f75;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0b3b59;
+}
+
+input, select, textarea {
+  border: 1px solid #b9cddd;
+  border-radius: 6px;
+  padding: 9px;
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .clublogo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+}
 </style>
 </head>
 <body>
