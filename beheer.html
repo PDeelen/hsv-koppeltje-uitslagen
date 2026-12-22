@@ -217,6 +217,27 @@ input, select, textarea {
   }
 }
 </style>
+  /* Statuskleuren meldingen */
+.notice {
+  border: 1px solid #d0e4f5;
+  border-left: 7px solid #124f75;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 15px;
+  background: white;
+}
+
+.notice.actief {
+  border-left-color: #279653;
+}
+
+.notice.inactief {
+  border-left-color: #d69a27;
+}
+
+.notice.verlopen {
+  border-left-color: #c94b4b;
+}
 </head>
 <body>
 <main>
