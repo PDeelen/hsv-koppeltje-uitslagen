@@ -1,5 +1,6 @@
 
 {
+  "meldingenActief": false,
   "stand": [
     {"plaats": 1, "naam": "Marco Lenting", "punten": 12, "prijzen": 3, "af1": 1, "af2": 2, "totaalGewicht": 25400},
     {"plaats": 2, "naam": "Peter Deelen", "punten": 10, "prijzen": 2, "af1": 0, "af2": 1, "totaalGewicht": 20860},
