@@ -3,10 +3,10 @@
 "meldingenActief": true,
 "meldingen": [
   {
-    "id": "test-melding-2027-01",
-    "titel": "Testmelding",
-    "bericht": "Dit is een test. De wedstrijdinformatie is gewijzigd.",
-    "datum": "2027-12-31",
+    "id": "wedstrijd-01-datum-gewijzigd",
+    "titel": "Wedstrijd 1 – Datum gewijzigd",
+    "bericht": "Let op! De wedstrijd is verplaatst van zondag 11 april naar zondag 18 april 2027. De aanvangstijd en het viswater blijven ongewijzigd.",
+    "datum": "2027-04-18",
     "actief": true
   }
 ],
