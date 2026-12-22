@@ -230,6 +230,7 @@ async function loadData() {
   $("globalActive").checked = data.meldingenActief;
 }
 
+
 function renderList() {
   const list = $("noticeList");
   list.innerHTML = "";
@@ -239,6 +240,19 @@ function renderList() {
     return;
   }
 
+  const vandaag = new Date();
+  const vandaagString =
+    vandaag.getFullYear() + "-" +
+    String(vandaag.getMonth() + 1).padStart(2, "0") + "-" +
+    String(vandaag.getDate()).padStart(2, "0");
+
+  const types = {
+    datum: "Datum gewijzigd",
+    water: "Viswater gewijzigd",
+    afgelast: "Wedstrijd afgelast",
+    algemeen: "Algemene mededeling"
+  };
+
   data.meldingen.forEach(item => {
     const div = document.createElement("div");
     div.className = "notice";
@@ -246,10 +260,17 @@ function renderList() {
     const title = document.createElement("strong");
     title.textContent = item.titel || "Zonder titel";
 
+    const verlopen = item.datum && item.datum < vandaagString;
+
+    const statusTekst = verlopen
+      ? "VERLOPEN"
+      : item.actief ? "ACTIEF" : "INACTIEF";
+
     const info = document.createElement("p");
     info.textContent =
-      (item.actief ? "Actief" : "Inactief") +
-      " – " + (item.datum || "Geen datum");
+      (types[item.type] || "Algemene mededeling") +
+      " | " + statusTekst +
+      " | Datum: " + (item.datum || "Geen datum");
 
     const edit = document.createElement("button");
     edit.textContent = "Bewerken";
@@ -264,6 +285,7 @@ function renderList() {
     list.appendChild(div);
   });
 }
+
 
 function newNotice() {
   selectedId = null;
