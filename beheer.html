@@ -419,7 +419,6 @@ async function loadData() {
 }
 
 
-
 function renderList() {
   const list = $("noticeList");
   list.innerHTML = "";
@@ -429,6 +428,29 @@ function renderList() {
     vandaag.getFullYear() + "-" +
     String(vandaag.getMonth() + 1).padStart(2, "0") + "-" +
     String(vandaag.getDate()).padStart(2, "0");
+
+  // Alle meldingen tellen voor het dashboard
+  let actiefAantal = 0;
+  let inactiefAantal = 0;
+  let verlopenAantal = 0;
+
+  data.meldingen.forEach(item => {
+    const verlopen = item.datum && item.datum < vandaagString;
+    const inactief = item.actief === false;
+    
+    if (verlopen) {
+      verlopenAantal++;
+    } else if (inactief) {
+      inactiefAantal++;
+    } else {
+      actiefAantal++;
+    }
+  });
+
+  // Dashboard bijwerken
+  $("countActive").textContent = actiefAantal;
+  $("countInactive").textContent = inactiefAantal;
+  $("countExpired").textContent = verlopenAantal;
 
   const zoekterm = ($("searchNotice")?.value || "").toLowerCase();
   const filter = $("filterNotice")?.value || "alle";
@@ -493,6 +515,7 @@ function renderList() {
     list.appendChild(div);
   });
 }
+
 
 
 
