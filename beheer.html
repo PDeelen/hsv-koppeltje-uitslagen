@@ -109,8 +109,24 @@ small { color: #536875; }
       <small>Schakel dit uit om alle meldingen tijdelijk te verbergen.</small>
     </div>
 
-    <h2>Bestaande meldingen</h2>
-    <div id="noticeList"></div>
+
+<h2>Bestaande meldingen</h2>
+
+<label for="searchNotice">Zoeken op titel</label>
+<input id="searchNotice" type="search"
+  placeholder="Typ een titel..."
+  oninput="renderList()">
+
+<label for="filterNotice">Meldingen filteren</label>
+<select id="filterNotice" onchange="renderList()">
+  <option value="alle">Alle meldingen</option>
+  <option value="actief">Actieve meldingen</option>
+  <option value="inactief">Inactieve meldingen</option>
+  <option value="verlopen">Verlopen meldingen</option>
+</select>
+
+<div id="noticeList"></div>
+
     <button onclick="newNotice()">+ Nieuwe melding</button>
 
     <hr>
@@ -231,20 +247,19 @@ async function loadData() {
 }
 
 
+
 function renderList() {
   const list = $("noticeList");
   list.innerHTML = "";
-
-  if (!data.meldingen.length) {
-    list.textContent = "Er zijn nog geen meldingen.";
-    return;
-  }
 
   const vandaag = new Date();
   const vandaagString =
     vandaag.getFullYear() + "-" +
     String(vandaag.getMonth() + 1).padStart(2, "0") + "-" +
     String(vandaag.getDate()).padStart(2, "0");
+
+  const zoekterm = ($("searchNotice")?.value || "").toLowerCase();
+  const filter = $("filterNotice")?.value || "alle";
 
   const types = {
     datum: "Datum gewijzigd",
@@ -253,18 +268,39 @@ function renderList() {
     algemeen: "Algemene mededeling"
   };
 
-  data.meldingen.forEach(item => {
+  const meldingen = data.meldingen.filter(item => {
+    const verlopen = item.datum && item.datum < vandaagString;
+    const inactief = item.actief === false;
+    const actief = !inactief && !verlopen;
+
+    const pastBijFilter =
+      filter === "alle" ||
+      (filter === "actief" && actief) ||
+      (filter === "inactief" && inactief && !verlopen) ||
+      (filter === "verlopen" && verlopen);
+
+    const pastBijZoekterm =
+      (item.titel || "").toLowerCase().includes(zoekterm);
+
+    return pastBijFilter && pastBijZoekterm;
+  });
+
+  if (!meldingen.length) {
+    list.textContent = "Geen meldingen gevonden.";
+    return;
+  }
+
+  meldingen.forEach(item => {
     const div = document.createElement("div");
     div.className = "notice";
 
-    const title = document.createElement("strong");
-    title.textContent = item.titel || "Zonder titel";
-
     const verlopen = item.datum && item.datum < vandaagString;
-
     const statusTekst = verlopen
       ? "VERLOPEN"
-      : item.actief ? "ACTIEF" : "INACTIEF";
+      : item.actief === false ? "INACTIEF" : "ACTIEF";
+
+    const title = document.createElement("strong");
+    title.textContent = item.titel || "Zonder titel";
 
     const info = document.createElement("p");
     info.textContent =
@@ -285,6 +321,7 @@ function renderList() {
     list.appendChild(div);
   });
 }
+
 
 
 function newNotice() {
