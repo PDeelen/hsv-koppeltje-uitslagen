@@ -23,7 +23,7 @@
       "titel": "Laatste test vanuit beheer",
       "bericht": "test van de beheer pagina van de meldingen",
       "datum": "2027-04-10",
-      "actief": true
+      "actief": false
     }
   ],
   "stand": [
