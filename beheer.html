@@ -217,6 +217,63 @@ input, select, textarea {
   }
 }
 </style>
+  /* Editor melding opmaak */
+#editor {
+  background: #ffffff;
+  border: 1px solid #d0e4f5;
+  border-top: 5px solid #124f75;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#editor label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #294b63;
+}
+
+#editor input:not([type="checkbox"]),
+#editor select,
+#editor textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #b9cddd;
+  border-radius: 7px;
+  font-size: 16px;
+  background: #ffffff;
+}
+
+#editor textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+#editor .checkline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#editor button {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  #editor {
+    padding: 15px;
+  }
+
+  #editor button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
   /* Statuskleuren meldingen */
 .notice {
   border: 1px solid #d0e4f5;
