@@ -108,6 +108,7 @@ if (view === 'deelnemers' && zoekveld) {
 requestAnimationFrame(() => {
   herstelNavigatie();
 });
+  toonWedstrijdMeldingen();
   })
   .catch(error => {
     console.error('Gegevens konden niet worden geladen:', error);
