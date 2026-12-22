@@ -282,24 +282,26 @@ input, select, textarea {
     </div>
 
 
-<h2>Bestaande meldingen</h2>
+<div class="panel">
+  <h2>Bestaande meldingen</h2>
 
-<label for="searchNotice">Zoeken op titel</label>
-<input id="searchNotice" type="search"
-  placeholder="Typ een titel..."
-  oninput="renderList()">
+  <label for="searchNotice">Zoeken op titel</label>
+  <input id="searchNotice" type="search"
+    placeholder="Typ een titel..."
+    oninput="renderList()">
 
-<label for="filterNotice">Meldingen filteren</label>
-<select id="filterNotice" onchange="renderList()">
-  <option value="alle">Alle meldingen</option>
-  <option value="actief">Actieve meldingen</option>
-  <option value="inactief">Inactieve meldingen</option>
-  <option value="verlopen">Verlopen meldingen</option>
-</select>
+  <label for="filterNotice">Meldingen filteren</label>
+  <select id="filterNotice" onchange="renderList()">
+    <option value="alle">Alle meldingen</option>
+    <option value="actief">Actieve meldingen</option>
+    <option value="inactief">Inactieve meldingen</option>
+    <option value="verlopen">Verlopen meldingen</option>
+  </select>
 
-<div id="noticeList"></div>
+  <div id="noticeList"></div>
 
-    <button onclick="newNotice()">+ Nieuwe melding</button>
+  <button onclick="newNotice()">+ Nieuwe melding</button>
+</div>
 
     <hr>
 
