@@ -1,44 +1,209 @@
-
 {
-"meldingenActief": true,
-"meldingen": [
-  {
-    "id": "wedstrijd-01-datum-gewijzigd-test2",
-    "titel": "Wedstrijd 1 – Datum gewijzigd",
-    "bericht": "Let op! De wedstrijd is verplaatst van zondag 11 april naar zondag 18 april 2027. De aanvangstijd en het viswater blijven ongewijzigd.",
-    "datum": "2027-04-18",
-    "actief": true
-  }
-],
+  "meldingenActief": true,
+  "meldingen": [
+    {
+      "id": "wedstrijd-01-datum-gewijzigd-test2",
+      "titel": "Wedstrijd 1 – Datum gewijzigd",
+      "bericht": "Let op! De wedstrijd is verplaatst van zondag 11 april naar zondag 18 april 2027. De aanvangstijd en het viswater blijven ongewijzigd.",
+      "datum": "2027-04-18",
+      "actief": true
+    },
+    {
+      "id": "melding-1797949100101",
+      "type": "algemeen",
+      "titel": "Test - beheer werkt",
+      "bericht": "Dit is een tijdelijke testmelding van het meldingenbeheer.",
+      "datum": "2027-12-31",
+      "actief": false
+    }
+  ],
   "stand": [
-    {"plaats": 1, "naam": "Marco Lenting", "punten": 12, "prijzen": 3, "af1": 1, "af2": 2, "totaalGewicht": 25400},
-    {"plaats": 2, "naam": "Peter Deelen", "punten": 10, "prijzen": 2, "af1": 0, "af2": 1, "totaalGewicht": 20860},
-    {"plaats": 3, "naam": "Rob van de Vorle", "punten": 8, "prijzen": 1, "af1": 1, "af2": 0, "totaalGewicht": 9420},
-    {"plaats": 4, "naam": "Herman Franke", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 5, "naam": "Bart Franke", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 6, "naam": "Giel Jansen", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 7, "naam": "Tycho Deelen", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 8, "naam": "Danny Bontebal", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 9, "naam": "Willen Jansen", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 10, "naam": "Frank Kastelijn", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 11, "naam": "Dennis Yates", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 12, "naam": "Jan van den Hurk", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 13, "naam": "Rick Wenselaar", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 14, "naam": "Johan v d Moosdijk", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 15, "naam": "Frank Donders", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0},
-    {"plaats": 16, "naam": "Rob Biesters", "punten": 0, "prijzen": 0, "af1": 0, "af2": 0, "totaalGewicht": 0}
+    {
+      "plaats": 1,
+      "naam": "Marco Lenting",
+      "punten": 12,
+      "prijzen": 3,
+      "af1": 1,
+      "af2": 2,
+      "totaalGewicht": 25400
+    },
+    {
+      "plaats": 2,
+      "naam": "Peter Deelen",
+      "punten": 10,
+      "prijzen": 2,
+      "af1": 0,
+      "af2": 1,
+      "totaalGewicht": 20860
+    },
+    {
+      "plaats": 3,
+      "naam": "Rob van de Vorle",
+      "punten": 8,
+      "prijzen": 1,
+      "af1": 1,
+      "af2": 0,
+      "totaalGewicht": 9420
+    },
+    {
+      "plaats": 4,
+      "naam": "Herman Franke",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 5,
+      "naam": "Bart Franke",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 6,
+      "naam": "Giel Jansen",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 7,
+      "naam": "Tycho Deelen",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 8,
+      "naam": "Danny Bontebal",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 9,
+      "naam": "Willen Jansen",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 10,
+      "naam": "Frank Kastelijn",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 11,
+      "naam": "Dennis Yates",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 12,
+      "naam": "Jan van den Hurk",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 13,
+      "naam": "Rick Wenselaar",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 14,
+      "naam": "Johan v d Moosdijk",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 15,
+      "naam": "Frank Donders",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    },
+    {
+      "plaats": 16,
+      "naam": "Rob Biesters",
+      "punten": 0,
+      "prijzen": 0,
+      "af1": 0,
+      "af2": 0,
+      "totaalGewicht": 0
+    }
   ],
   "matches": [
-    {"titel": "Wedstrijd 1", "resultaten": []},
-    {"titel": "Wedstrijd 2", "resultaten": []},
-    {"titel": "Wedstrijd 3", "resultaten": []},
-    {"titel": "Wedstrijd 4", "resultaten": []},
-    {"titel": "Wedstrijd 5", "resultaten": []},
-    {"titel": "Wedstrijd 6", "resultaten": []},
-    {"titel": "Wedstrijd 7", "resultaten": []},
-    {"titel": "Wedstrijd 8", "resultaten": []},
-    {"titel": "Wedstrijd 9", "resultaten": []},
-    {"titel": "Wedstrijd 10", "resultaten": []}
+    {
+      "titel": "Wedstrijd 1",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 2",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 3",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 4",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 5",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 6",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 7",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 8",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 9",
+      "resultaten": []
+    },
+    {
+      "titel": "Wedstrijd 10",
+      "resultaten": []
+    }
   ],
   "grootsteVis": [],
   "deelnemers": [
