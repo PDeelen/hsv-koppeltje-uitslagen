@@ -15,6 +15,14 @@
       "bericht": "TEST – Beheer werkt bijgewerkt",
       "datum": "2027-12-31",
       "actief": false
+    },
+    {
+      "id": "melding-1797957354539",
+      "type": "algemeen",
+      "titel": "Laatste test vanuit beheer",
+      "bericht": "test van de beheer pagina van de meldingen",
+      "datum": "2027-04-10",
+      "actief": true
     }
   ],
   "stand": [
