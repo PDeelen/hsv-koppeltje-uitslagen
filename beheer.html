@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meldingenbeheer – HSV 't Koppeltje</title>
+<style>
+:root {
+  --blue: #124f75;
+  --light: #eaf4fb;
+  --border: #d0e4f5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f2f6f9;
+  color: #243746;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+}
+h1 { color: var(--blue); margin-top: 0; }
+h2 { color: var(--blue); font-size: 19px; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 6px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #bdcbd5;
+  border-radius: 6px;
+  font: inherit;
+}
+textarea { min-height: 120px; resize: vertical; }
+button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 16px;
+  margin: 8px 5px 8px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover { opacity: .88; }
+button.secondary { background: #637987; }
+button.danger { background: #b83232; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.panel {
+  background: var(--light);
+  padding: 16px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.status { margin: 12px 0; font-weight: bold; }
+.notice {
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 7px;
+  margin: 8px 0;
+  background: white;
+}
+.notice button { margin-bottom: 0; }
+.hidden { display: none; }
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkline input {
+  width: auto;
+  transform: scale(1.3);
+}
+hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+small { color: #536875; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HSV 't Koppeltje</h1>
+  <h2>Meldingenbeheer</h2>
+
+  <div id="login" class="panel">
+    <strong>Inloggen bij GitHub</strong>
+    <label for="token">Persoonlijke GitHub-toegangscode</label>
+    <input id="token" type="password" autocomplete="off"
+      placeholder="Plak hier je GitHub-token">
+    <button id="connectBtn" onclick="connect()">Verbinden</button>
+    <p><small>Je token wordt niet opgeslagen. Na het sluiten of vernieuwen van deze pagina moet je opnieuw inloggen.</small></p>
+  </div>
+
+  <div id="manager" class="hidden">
+    <div class="panel">
+      <strong>Algemene instellingen</strong>
+      <label class="checkline">
+        <input type="checkbox" id="globalActive">
+        Alle meldingen ingeschakeld
+      </label>
+      <small>Schakel dit uit om alle meldingen tijdelijk te verbergen.</small>
+    </div>
+
+    <h2>Bestaande meldingen</h2>
+    <div id="noticeList"></div>
+    <button onclick="newNotice()">+ Nieuwe melding</button>
+
+    <hr>
+
+    <h2>Melding bewerken</h2>
+    <div id="editor" class="panel">
+      <label for="type">Soort melding</label>
+      <select id="type">
+        <option value="datum">Datum gewijzigd</option>
+        <option value="water">Viswater gewijzigd</option>
+        <option value="afgelast">Wedstrijd afgelast</option>
+        <option value="algemeen">Algemene mededeling</option>
+      </select>
+
+      <label for="title">Titel</label>
+      <input id="title" maxlength="120" placeholder="Titel van de melding">
+
+      <label for="message">Bericht</label>
+      <textarea id="message" maxlength="2000"
+        placeholder="Typ hier de volledige melding..."></textarea>
+
+      <label for="date">Wedstrijddatum / einddatum</label>
+      <input id="date" type="date">
+
+      <label class="checkline">
+        <input type="checkbox" id="active" checked>
+        Deze melding is actief
+      </label>
+
+      <button onclick="saveNotice()">Melding toevoegen / bijwerken</button>
+      <button class="secondary" onclick="clearEditor()">Leegmaken</button>
+    </div>
+
+    <button id="saveBtn" onclick="saveAll()">Wijzigingen opslaan in GitHub</button>
+    <button class="secondary" onclick="logout()">Uitloggen</button>
+  </div>
+
+  <div id="status" class="status"></div>
+</main>
+
+<script>
+const OWNER = "PDeelen";
+const REPO = "hsv-koppeltje-uitslagen";
+const FILE = "data.json";
+const BRANCH = "main";
+
+let token = "";
+let fileSha = "";
+let data = null;
+let selectedId = null;
+
+const $ = id => document.getElementById(id);
+
+function status(message, error = false) {
+  $("status").textContent = message;
+  $("status").style.color = error ? "#b83232" : "#176b37";
+}
+
+async function githubRequest(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.headers || {})
+    }
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error("GitHub-fout (" + response.status + "): " + message);
+  }
+  return response.json();
+}
+
+async function connect() {
+  const enteredToken = $("token").value.trim();
+  if (!enteredToken) {
+    status("Vul eerst je GitHub-token in.", true);
+    return;
+  }
+
+  token = enteredToken;
+  $("connectBtn").disabled = true;
+  status("Bezig met verbinden...");
+
+  try {
+    await loadData();
+    $("login").classList.add("hidden");
+    $("manager").classList.remove("hidden");
+    $("token").value = "";
+    renderList();
+    clearEditor();
+    status("Verbonden! Meldingen zijn opgehaald.");
+  } catch (error) {
+    token = "";
+    status(error.message, true);
+  } finally {
+    $("connectBtn").disabled = false;
+  }
+}
+
+async function loadData() {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`;
+  const result = await githubRequest(url);
+
+  fileSha = result.sha;
+
+  const bytes = Uint8Array.from(atob(result.content.replace(/\s/g, "")), c => c.charCodeAt(0));
+  const content = new TextDecoder("utf-8").decode(bytes);
+  data = JSON.parse(content);
+
+  if (!Array.isArray(data.meldingen)) data.meldingen = [];
+  if (typeof data.meldingenActief !== "boolean") data.meldingenActief = false;
+
+  $("globalActive").checked = data.meldingenActief;
+}
+
+function renderList() {
+  const list = $("noticeList");
+  list.innerHTML = "";
+
+  if (!data.meldingen.length) {
+    list.textContent = "Er zijn nog geen meldingen.";
+    return;
+  }
+
+  data.meldingen.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "notice";
+
+    const title = document.createElement("strong");
+    title.textContent = item.titel || "Zonder titel";
+
+    const info = document.createElement("p");
+    info.textContent =
+      (item.actief ? "Actief" : "Inactief") +
+      " – " + (item.datum || "Geen datum");
+
+    const edit = document.createElement("button");
+    edit.textContent = "Bewerken";
+    edit.onclick = () => editNotice(item.id);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Verwijderen";
+    remove.className = "danger";
+    remove.onclick = () => deleteNotice(item.id);
+
+    div.append(title, info, edit, remove);
+    list.appendChild(div);
+  });
+}
+
+function newNotice() {
+  selectedId = null;
+  clearEditor();
+  $("title").focus();
+}
+
+function clearEditor() {
+  selectedId = null;
+  $("type").value = "algemeen";
+  $("title").value = "";
+  $("message").value = "";
+  $("date").value = "";
+  $("active").checked = true;
+}
+
+function editNotice(id) {
+  const item = data.meldingen.find(m => m.id === id);
+  if (!item) return;
+
+  selectedId = id;
+  $("type").value = item.type || "algemeen";
+  $("title").value = item.titel || "";
+  $("message").value = item.bericht || "";
+  $("date").value = item.datum || "";
+  $("active").checked = item.actief !== false;
+
+  $("editor").scrollIntoView({ behavior: "smooth" });
+}
+
+function saveNotice() {
+  const title = $("title").value.trim();
+  const message = $("message").value.trim();
+  const date = $("date").value;
+
+  if (!title || !message || !date) {
+    status("Vul titel, bericht en datum in.", true);
+    return;
+  }
+
+  const item = {
+    id: selectedId || ("melding-" + Date.now()),
+    type: $("type").value,
+    titel: title,
+    bericht: message,
+    datum: date,
+    actief: $("active").checked
+  };
+
+  if (selectedId) {
+    const index = data.meldingen.findIndex(m => m.id === selectedId);
+    if (index >= 0) data.meldingen[index] = item;
+  } else {
+    data.meldingen.push(item);
+  }
+
+  clearEditor();
+  renderList();
+  status("Melding bijgewerkt. Vergeet niet op 'Wijzigingen opslaan in GitHub' te klikken.");
+}
+
+function deleteNotice(id) {
+  if (!confirm("Weet je zeker dat je deze melding wilt verwijderen?")) return;
+
+  data.meldingen = data.meldingen.filter(m => m.id !== id);
+  if (selectedId === id) clearEditor();
+  renderList();
+  status("Melding verwijderd. Sla de wijzigingen nog op in GitHub.");
+}
+
+async function saveAll() {
+  if (!data || !token) return;
+
+  $("saveBtn").disabled = true;
+  status("Bezig met opslaan in GitHub...");
+
+  try {
+    data.meldingenActief = $("globalActive").checked;
+
+    const content = JSON.stringify(data, null, 2);
+    const bytes = new TextEncoder().encode(content);
+    let binary = "";
+    bytes.forEach(byte => binary += String.fromCharCode(byte));
+    const encoded = btoa(binary);
+
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
+
+    const result = await githubRequest(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "Meldingen bijgewerkt via HSV meldingenbeheer",
+        content: encoded,
+        sha: fileSha,
+        branch: BRANCH
+      })
+    });
+
+    fileSha = result.content.sha;
+    renderList();
+    status("Gelukt! De meldingen zijn opgeslagen in GitHub.");
+  } catch (error) {
+    status(error.message, true);
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+}
+
+function logout() {
+  token = "";
+  data = null;
+  fileSha = "";
+  selectedId = null;
+  $("manager").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("token").value = "";
+  status("Je bent uitgelogd.");
+}
+</script>
+</body>
+</html>
