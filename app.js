@@ -1681,6 +1681,14 @@ button.addEventListener('click', () => {
 // MELDINGEN HSV 'T KOPPELTJE
 // ========================================
 
+function formatDatumNL(datum) {
+  if (!datum) return "";
+
+  const delen = datum.split("-");
+  if (delen.length !== 3) return datum;
+
+  return delen[2] + "-" + delen[1] + "-" + delen[0];
+}
 function toonWedstrijdMeldingen() {
   if (!DATA || DATA.meldingenActief !== true) return;
 
@@ -1752,7 +1760,7 @@ function toonWedstrijdMeldingen() {
   color:#637987;
   font-size:14px;
 ">
-  Wedstrijddatum: ${esc(m.datum)}
+  Wedstrijddatum: ${esc(formatDatumNL(m.datum))}
 </p>
         </div>
       `).join('')}
