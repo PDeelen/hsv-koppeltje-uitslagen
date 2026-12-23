@@ -64,7 +64,7 @@ let view = [
   'vissen'
 ].includes(opgeslagenView) ? opgeslagenView : 'home';
 
-fetch('data.json')
+fetch('data.json', { cache: 'no-store' })
   .then(r => {
     if (!r.ok) throw new Error('data.json niet gevonden');
     return r.json();
