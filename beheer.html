@@ -311,6 +311,34 @@ input, select, textarea {
 #login button {
   min-width: 130px;
 }
+  /* Knoppen editor en beheer */
+#editor button {
+  min-height: 48px;
+  margin-right: 8px;
+}
+
+#saveBtn {
+  margin-top: 20px;
+  min-height: 50px;
+  font-weight: bold;
+}
+
+#manager > button.secondary {
+  min-height: 50px;
+}
+
+@media (max-width: 600px) {
+  #editor button {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  #saveBtn,
+  #manager > button.secondary {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
 </style>
 
 </head>
@@ -709,27 +737,7 @@ function previewNotice() {
           font-size: 15px;
         }
       </style>
-      /* Knoppen editor en beheer */
-#editor button {
-  min-height: 48px;
-  margin-right: 8px;
-}
 
-#saveBtn {
-  margin-top: 20px;
-  min-height: 50px;
-  font-weight: bold;
-}
-
-#manager > button.secondary {
-  min-height: 50px;
-}
-
-@media (max-width: 600px) {
-  #editor button {
-    width: 100%;
-    margin: 8px 0;
-  }
 
   #saveBtn,
   #manager > button.secondary {
