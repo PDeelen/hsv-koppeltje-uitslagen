@@ -520,7 +520,14 @@ async function loadData() {
 
   $("globalActive").checked = data.meldingenActief;
 }
+function formatDatumNL(datum) {
+  if (!datum) return "";
 
+  const delen = datum.split("-");
+  if (delen.length !== 3) return datum;
+
+  return delen[2] + "-" + delen[1] + "-" + delen[0];
+}
 
 function renderList() {
   const list = $("noticeList");
@@ -607,7 +614,7 @@ const statusTekst = verlopen
     info.textContent =
       (types[item.type] || "Algemene mededeling") +
       " | " + statusTekst +
-      " | Datum: " + (item.datum || "Geen datum");
+     " | Datum: " + (item.datum ? formatDatumNL(item.datum) : "Geen datum");
 
     const edit = document.createElement("button");
     edit.textContent = "Bewerken";
