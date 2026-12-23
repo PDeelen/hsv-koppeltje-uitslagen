@@ -1,23 +1,6 @@
 {
   "meldingenActief": true,
-  "meldingen": [
-    {
-      "id": "melding-1798052654202",
-      "type": "algemeen",
-      "titel": "test",
-      "bericht": "test voor inactief",
-      "datum": "2027-06-18",
-      "actief": false
-    },
-    {
-      "id": "melding-1798054599941",
-      "type": "afgelast",
-      "titel": "helaas moeten we de wedstrijd afgelasten",
-      "bericht": "De wedstrijd van vrijdag gaat niet door ivm het weer.",
-      "datum": "2027-07-23",
-      "actief": false
-    }
-  ],
+  "meldingen": [],
   "stand": [
     {
       "plaats": 1,
