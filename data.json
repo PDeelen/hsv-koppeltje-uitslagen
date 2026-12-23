@@ -1,5 +1,5 @@
 {
-  "meldingenActief": false,
+  "meldingenActief": true,
   "meldingen": [
     {
       "id": "melding-1797957354539",
@@ -15,7 +15,7 @@
       "titel": "tttt",
       "bericht": "ddddd",
       "datum": "2027-01-10",
-      "actief": true
+      "actief": false
     }
   ],
   "stand": [
