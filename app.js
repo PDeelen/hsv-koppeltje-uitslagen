@@ -1743,9 +1743,17 @@ function toonWedstrijdMeldingen() {
           <h3 style="margin:0 0 8px">
             ${esc(m.titel)}
           </h3>
-          <p style="margin:0;line-height:1.5">
-            ${esc(m.bericht)}
-          </p>
+<p style="margin:0;line-height:1.5">
+  ${esc(m.bericht)}
+</p>
+
+<p style="
+  margin:12px 0 0;
+  color:#637987;
+  font-size:14px;
+">
+  Wedstrijddatum: ${esc(m.datum)}
+</p>
         </div>
       `).join('')}
 
