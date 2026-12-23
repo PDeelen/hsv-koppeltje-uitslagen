@@ -2,11 +2,11 @@
   "meldingenActief": true,
   "meldingen": [
     {
-      "id": "melding-1797957354539",
+      "id": "melding-1798052654202",
       "type": "algemeen",
-      "titel": "Laatste test vanuit beheer",
-      "bericht": "test van de beheer pagina van de meldingen",
-      "datum": "2027-04-10",
+      "titel": "test",
+      "bericht": "test voor inactief",
+      "datum": "2027-06-18",
       "actief": false
     }
   ],
