@@ -7,7 +7,7 @@
       "titel": "test",
       "bericht": "test voor inactief",
       "datum": "2027-06-18",
-      "actief": false
+      "actief": true
     }
   ],
   "stand": [
