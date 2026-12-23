@@ -2,22 +2,6 @@
   "meldingenActief": true,
   "meldingen": [
     {
-      "id": "wedstrijd-01-datum-gewijzigd-test2",
-      "type": "algemeen",
-      "titel": "Wedstrijd 1 – Datum gewijzigd",
-      "bericht": "Let op! De wedstrijd is verplaatst van zondag 11 april naar zondag 18 april 2027. De aanvangstijd en het viswater blijven ongewijzigd.",
-      "datum": "2027-04-18",
-      "actief": false
-    },
-    {
-      "id": "melding-1797949100101",
-      "type": "algemeen",
-      "titel": "Test - beheer werkt",
-      "bericht": "TEST – Beheer werkt bijgewerkt",
-      "datum": "2027-12-31",
-      "actief": false
-    },
-    {
       "id": "melding-1797957354539",
       "type": "algemeen",
       "titel": "Laatste test vanuit beheer",
