@@ -8,14 +8,6 @@
       "bericht": "test van de beheer pagina van de meldingen",
       "datum": "2027-04-10",
       "actief": false
-    },
-    {
-      "id": "melding-1798049726263",
-      "type": "algemeen",
-      "titel": "tttt",
-      "bericht": "ddddd",
-      "datum": "2027-01-10",
-      "actief": false
     }
   ],
   "stand": [
