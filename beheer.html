@@ -654,6 +654,14 @@ function editNotice(id) {
 
   $("editor").scrollIntoView({ behavior: "smooth" });
 }
+  function formatDatumNL(datum) {
+  if (!datum) return "";
+
+  const delen = datum.split("-");
+  if (delen.length !== 3) return datum;
+
+  return delen[2] + "-" + delen[1] + "-" + delen[0];
+}
 function previewNotice() {
   const title = $("title").value.trim();
   const message = $("message").value.trim();
@@ -736,7 +744,7 @@ function previewNotice() {
         <div class="type">${safe(types[$("type").value])}</div>
         <h2>${safe(title)}</h2>
         <div class="bericht">${safe(message)}</div>
-        <p class="datum">${date ? "Wedstrijddatum: " + safe(date) : ""}</p>
+        <p class="datum">${date ? "Wedstrijddatum: " + safe(formatDatumNL(date)) : ""}</p>
         <button onclick="window.close()">Gelezen</button>
       </div>
     </body>
