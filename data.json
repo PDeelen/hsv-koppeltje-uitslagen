@@ -8,6 +8,14 @@
       "bericht": "test voor inactief",
       "datum": "2027-06-18",
       "actief": false
+    },
+    {
+      "id": "melding-1798053825022",
+      "type": "water",
+      "titel": "testen",
+      "bericht": "ff weer een test",
+      "datum": "2027-04-09",
+      "actief": true
     }
   ],
   "stand": [
